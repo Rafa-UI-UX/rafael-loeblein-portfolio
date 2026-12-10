@@ -8,8 +8,12 @@
 <meta name="theme-color" content="#0c0c10">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://loebleindesign.com/">
 <meta property="og:title" content="Rafael Loeblein — UX/UI Designer &amp; Web Developer">
 <meta property="og:description" content="UX/UI designer from Brazil with 15+ years in design. Landing pages, company websites, one pages and portfolios.">
+<meta property="og:image" content="https://loebleindesign.com/imagens/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://loebleindesign.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&family=Anton&family=Syncopate:wght@700&family=DM+Serif+Display&family=Fredoka:wght@600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
@@ -870,13 +874,31 @@ try { if (sessionStorage.getItem('folio-resume') !== null) { document.documentEl
       b.addEventListener('click', () => {
         if (b.dataset.lang === lang) return;
         store.set('folio-lang', b.dataset.lang);
-        try { sessionStorage.setItem('folio-resume', String(Math.round(scrollY))); } catch (e) {}
+        try {
+          const y = scrollY; let anchor = { id: '', off: Math.round(y) };
+          document.querySelectorAll('main > section[id], main > footer[id]').forEach((el) => {
+            const box = el.parentElement.classList.contains('pin-spacer') ? el.parentElement : el;
+            const top = box.getBoundingClientRect().top + y;
+            if (top <= y + 1) anchor = { id: el.id, off: Math.round(y - top) };
+          });
+          sessionStorage.setItem('folio-resume', JSON.stringify(anchor));
+        } catch (e) {}
         const u = new URL(location.href); u.searchParams.set('lang', b.dataset.lang); document.querySelector('.lang-cover').classList.add('is-on'); setTimeout(() => { location.href = u.toString(); }, 320);
       });
     });
   };
   apply();
-  window.I18N = { lang, t: (k) => STR[lang][k] };
+  const resolveResume = (raw) => {
+    try {
+      const a = JSON.parse(raw);
+      if (typeof a === 'number') return a;
+      const el = a.id && document.getElementById(a.id);
+      if (!el) return a.off || 0;
+      const box = el.parentElement.classList.contains('pin-spacer') ? el.parentElement : el;
+      return box.getBoundingClientRect().top + scrollY + a.off;
+    } catch (e) { return 0; }
+  };
+  window.I18N = { lang, t: (k) => STR[lang][k], resolveResume };
 })();
 </script>
 <script>
@@ -993,7 +1015,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     powerState.textContent = 'LIVE';
     scrollCallText.textContent = I18N.t('scrollLive');
     document.querySelectorAll('.diagnostic span').forEach((el) => el.classList.add('is-live'));
-    try { const y = sessionStorage.getItem('folio-resume'); sessionStorage.removeItem('folio-resume'); if (y !== null) scrollTo(0, Number(y) || 0); } catch (e) {}
+    try { const y = sessionStorage.getItem('folio-resume'); sessionStorage.removeItem('folio-resume'); if (y !== null) scrollTo(0, I18N.resolveResume(y)); } catch (e) {}
     requestAnimationFrame(() => document.documentElement.classList.remove('is-resuming'));
     return;
   }
@@ -1384,7 +1406,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const ign = energizeHero();
     if (ign) ign.progress(1);
     ScrollTrigger.refresh();
-    const y = Number(resumeY) || 0;
+    const y = I18N.resolveResume(resumeY);
     if (lenis) { lenis.resize(); lenis.scrollTo(y, { immediate: true, force: true }); } else scrollTo(0, y);
     ScrollTrigger.update();
     ScrollTrigger.getAll().forEach((st) => { const tw = st.getTween && st.getTween(); if (tw) tw.progress(1); });
