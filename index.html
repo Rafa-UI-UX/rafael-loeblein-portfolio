@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rafael Loeblein — UX/UI Designer &amp; Web Developer</title>
+<meta name="description" content="Rafael Loeblein: UX/UI designer from Brazil with 15+ years in design. Designs and builds landing pages, company websites, one pages and portfolios with motion that feels intentional.">
+<meta name="theme-color" content="#0c0c10">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rafael Loeblein — UX/UI Designer &amp; Web Developer">
+<meta property="og:description" content="UX/UI designer from Brazil with 15+ years in design. Landing pages, company websites, one pages and portfolios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&family=Anton&family=Syncopate:wght@700&family=DM+Serif+Display&family=Fredoka:wght@600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --chalk: #e7e8e3;
+  --carbon: #0c0c10;
+  --cobalt: #4a63ff;
+  --volt: #ff7a1a;
+  --lime: #c8f04a;
+  --ink: #121318;
+  --pale: #f2f1ec;
+  --dim: rgba(231, 232, 227, .58);
+  --hair: rgba(231, 232, 227, .18);
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --display: 'Archivo', sans-serif;
+  --body: 'Plus Jakarta Sans', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --grain: .05;
+  --section-pad: clamp(1.2rem, 5vw, 5.4rem);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scrollbar-width: none; background: var(--carbon); }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body { background: var(--carbon); color: var(--pale); font-family: var(--body); font-weight: 300; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+body.is-loading { overflow: hidden; }
+body.has-cursor, body.has-cursor a, body.has-cursor button { cursor: none; }
+::selection { background: var(--volt); color: var(--carbon); }
+body::before { content: ''; position: fixed; inset: 0; z-index: 1000; pointer-events: none; opacity: var(--grain); mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.85'/%3E%3C/svg%3E"); }
+img { display: block; width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { color: inherit; font: inherit; border: 0; background: none; }
+a:focus-visible, button:focus-visible { outline: 1px solid var(--volt); outline-offset: 4px; }
+.mono { font-family: var(--mono); font-size: clamp(.56rem, .5rem + .12vw, .69rem); letter-spacing: .2em; line-height: 1.5; text-transform: uppercase; }
+.display { font-family: var(--display); font-variation-settings: 'wdth' 112; font-weight: 700; line-height: .82; letter-spacing: -.055em; text-transform: uppercase; }
+.accent { color: var(--volt); }
+.cobalt { color: var(--cobalt); }
+.muted { color: var(--dim); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+/* header */
+.site-head { position: fixed; z-index: 900; top: 0; left: 0; width: 100%; padding: 1.35rem 2.2vw; display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: auto auto; row-gap: .58rem; align-items: center; color: #fff; }
+.head-mark { grid-column: 1; grid-row: 1; justify-self: start; font-family: var(--display); font-weight: 760; font-variation-settings: 'wdth' 120; letter-spacing: -.03em; text-shadow: 0 2px 16px rgba(0,0,0,.78); }
+.head-mark i { font-style: normal; color: var(--volt); }
+.head-studio { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: .65rem; color: rgba(255,255,255,.76); font-size: .6rem; letter-spacing: .24em; text-shadow: 0 2px 10px #000; }
+.head-studio b { color: var(--lime); font-weight: 700; text-shadow: 0 0 7px rgba(200,240,74,.6), 0 0 18px rgba(200,240,74,.3); }
+.head-studio i { color: var(--volt); font-style: normal; font-size: 1.3em; text-shadow: 0 0 8px rgba(255,122,26,.72); }
+.head-studio span { color: rgba(255,255,255,.82); }
+.head-nav { grid-column: 1 / -1; grid-row: 2; justify-self: center; display: flex; align-items: center; gap: .08rem; padding: .38rem .48rem; border: 1px solid rgba(231,232,227,.16); border-radius: 999px; background: rgba(9,9,13,.58); box-shadow: 0 8px 28px rgba(0,0,0,.24), inset 0 0 18px rgba(74,99,255,.05); backdrop-filter: blur(12px); }
+.head-nav a { position: relative; padding: .16rem .55rem; color: rgba(255,255,255,.46); transition: color .45s var(--ease), text-shadow .45s var(--ease); }
+.head-nav a::after { content: ''; position: absolute; left: 50%; bottom: -.42rem; width: 3px; height: 3px; border-radius: 50%; background: var(--lime); opacity: 0; transform: translate(-50%, 3px); box-shadow: 0 0 8px var(--lime); transition: opacity .45s var(--ease), transform .45s var(--ease); }
+.head-nav a:hover, .head-nav a.is-active { color: #fff; text-shadow: 0 0 8px rgba(200,240,74,.6); }
+.head-nav a.is-active::after { opacity: 1; transform: translate(-50%, 0); }
+.head-right { grid-column: 3; grid-row: 1; justify-self: end; display: flex; align-items: center; gap: .6rem; }
+.lang-switch { display: flex; padding: .22rem; border: 1px solid rgba(231,232,227,.16); border-radius: 999px; background: rgba(9,9,13,.58); backdrop-filter: blur(12px); }
+.lang-switch button { min-width: 2.3rem; min-height: 2rem; padding: .3rem .5rem; border-radius: 999px; color: rgba(255,255,255,.46); cursor: pointer; letter-spacing: .14em; transition: color .35s var(--ease), background .35s var(--ease), text-shadow .35s var(--ease); }
+.lang-switch button:hover { color: #fff; }
+.lang-switch button.is-active { color: #fff; background: rgba(200,240,74,.12); text-shadow: 0 0 8px rgba(200,240,74,.6); }
+.head-link { padding: .68rem .9rem; border: 1px solid rgba(255,122,26,.72); border-radius: 999px; color: #fff8f2; background: rgba(15,11,8,.48); opacity: .92; text-shadow: 0 0 7px rgba(255,255,255,.6), 0 0 13px rgba(255,122,26,.7); box-shadow: inset 0 0 12px rgba(255,122,26,.08), 0 0 12px rgba(255,122,26,.17); transition: border-color .45s var(--ease), background .45s var(--ease), box-shadow .45s var(--ease); }
+.head-link:hover { border-color: #ffa25f; background: rgba(255,122,26,.12); box-shadow: inset 0 0 16px rgba(255,122,26,.16), 0 0 8px rgba(255,122,26,.35), 0 0 25px rgba(255,122,26,.24); }
+
+.circuit-meter { position: fixed; z-index: 902; left: 2.2vw; bottom: 1.65rem; display: grid; grid-template-columns: auto 88px auto; gap: .8rem; align-items: center; color: rgba(255,255,255,.62); text-shadow: 0 2px 10px rgba(0,0,0,.9); }
+.circuit-meter > span:first-child { color: var(--lime); text-shadow: 0 0 9px rgba(200,240,74,.5), 0 2px 10px #000; }
+.meter-track { width: 88px; height: 1px; background: rgba(200,240,74,.22); position: relative; }
+.meter-fill { position: absolute; inset: 0; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, var(--lime), var(--volt)); box-shadow: 0 0 10px rgba(200,240,74,.6), 0 0 16px rgba(255,122,26,.46); }
+.meter-count { min-width: 3ch; color: var(--volt); text-shadow: 0 0 9px rgba(255,122,26,.58), 0 2px 10px #000; }
+
+.cursor-dot, .cursor-ring { position: fixed; z-index: 1200; pointer-events: none; border-radius: 50%; left: 0; top: 0; transform: translate(-50%, -50%); display: none; }
+body.has-cursor .cursor-dot, body.has-cursor .cursor-ring { display: block; }
+.cursor-dot { width: 5px; height: 5px; background: var(--volt); box-shadow: 0 0 13px var(--volt); }
+.cursor-ring { width: 34px; height: 34px; border: 1px solid rgba(255,122,26,.62); transition: width .35s var(--ease), height .35s var(--ease), border-color .35s var(--ease); }
+.cursor-ring.is-hover { width: 58px; height: 58px; border-color: var(--lime); }
+
+.section-label { display: flex; align-items: center; gap: .9rem; color: inherit; opacity: .62; }
+.section-label::before { content: ''; width: 1.8rem; height: 1px; background: currentColor; }
+.photo { position: relative; overflow: hidden; background: #1c1c24; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.photo::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(145deg, rgba(74,99,255,.13), transparent 46%, rgba(255,122,26,.09)); mix-blend-mode: screen; }
+.neon-text { color: #fff8f2; text-shadow: 0 0 3px #fff, 0 0 11px var(--volt), 0 0 34px rgba(255,122,26,.72), 0 0 68px rgba(74,99,255,.36); }
+.tube-outline { color: transparent; -webkit-text-stroke: 1px rgba(231,232,227,.34); text-shadow: none; }
+.magnetic { display: inline-flex; align-items: center; justify-content: center; min-width: 12rem; min-height: 44px; padding: 1rem 1.45rem; border: 1px solid currentColor; border-radius: 999px; transition: color .4s var(--ease), background .4s var(--ease), box-shadow .4s var(--ease); }
+.magnetic:hover { color: var(--carbon); background: var(--volt); box-shadow: 0 0 28px rgba(255,122,26,.32); }
+
+/* scene overlays */
+@property --fault-core { syntax: '<color>'; inherits: true; initial-value: #ff7a1a; }
+@property --fault-mid { syntax: '<color>'; inherits: true; initial-value: #d4481c; }
+@property --fault-far { syntax: '<color>'; inherits: true; initial-value: rgba(255,122,26,.42); }
+main { position: relative; z-index: 2; }
+.scene-blinds { position: fixed; z-index: 800; inset: 0; display: grid; grid-template-columns: repeat(12, 1fr); pointer-events: none; }
+.scene-blinds i { display: block; height: 100%; background: linear-gradient(90deg, #12141c, #171a25 72%, #1b1f2c); border-right: 1px solid rgba(255,122,26,.075); transform: scaleY(0); transform-origin: top; will-change: transform; }
+.about-intro-overlay { position: fixed; z-index: 850; inset: 0; visibility: hidden; opacity: 0; padding: 10vh var(--section-pad); display: grid; grid-template-columns: .86fr 1.14fr; gap: 7vw; color: var(--pale); pointer-events: none; }
+.about-intro-copy { align-self: center; }
+.about-intro-spacer { visibility: hidden; }
+
+/* loader */
+.lang-cover { position: fixed; inset: 0; z-index: 1300; background: #0c0c10; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+.lang-cover.is-on, html.is-resuming .lang-cover { opacity: 1; pointer-events: auto; }
+html.is-resuming .power-loader { display: none; }
+.power-loader { position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center; background: #0b0b0f; color: var(--pale); }
+.loader-board { width: min(620px, 86vw); border: 1px solid rgba(231,232,227,.22); padding: clamp(1.5rem, 4vw, 3rem); background: #15151b; box-shadow: 0 25px 90px #000; }
+.loader-breakers { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; margin: 4rem 0; }
+.loader-breakers span { display: grid; justify-items: center; gap: .8rem; }
+.loader-breakers i { width: 2.2rem; height: 4.6rem; display: block; border: 1px solid #45464f; background: linear-gradient(90deg,#17171c,#2a2b32,#141418); border-radius: .3rem; transform-origin: 50% 82%; box-shadow: inset 0 -1rem 1.4rem #08080a; transition: transform .5s var(--ease), background .3s, box-shadow .3s; }
+.loader-breakers span.is-on i { transform: rotateX(180deg); background: var(--volt); box-shadow: 0 0 24px rgba(255,122,26,.5); }
+.loader-breakers b { color: rgba(231,232,227,.38); font-weight: 400; }
+.loader-status { display: flex; justify-content: space-between; color: rgba(231,232,227,.55); }
+.loader-status strong { color: var(--volt); font-weight: 400; }
+body.power-is-off .site-head, body.power-is-off .circuit-meter { opacity: 0; visibility: hidden; }
+
+/* 01 hero / go live */
+.power-on { min-height: 100vh; position: relative; display: grid; place-items: center; padding: 8rem var(--section-pad) 4rem; overflow: hidden; isolation: isolate; background: #070709; }
+.power-grid { position: absolute; inset: 0; opacity: .24; background-image: linear-gradient(rgba(231,232,227,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(231,232,227,.12) 1px, transparent 1px); background-size: 5vw 5vw; mask-image: radial-gradient(circle at 40% 50%, black 10%, transparent 72%); -webkit-mask-image: radial-gradient(circle at 40% 50%, black 10%, transparent 72%); transition: opacity 1.4s var(--ease), transform 1.8s var(--ease); }
+.power-ambient { position: absolute; inset: -20%; z-index: -1; opacity: .9; background: radial-gradient(circle at 42% 60%, rgba(255,122,26,.12), transparent 21%), radial-gradient(circle at 70% 40%, rgba(74,99,255,.12), transparent 35%); filter: blur(30px); transition: opacity 1.8s var(--ease), transform 1.8s var(--ease); }
+.hero-portrait { position: absolute; z-index: 1; top: 0; right: -1vw; bottom: 0; width: min(46vw, 820px); margin: 0; background: transparent; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.55) 18%, #000 40%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.55) 18%, #000 40%); }
+.hero-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: brightness(1) saturate(1.04); }
+.hero-portrait::after { background: linear-gradient(180deg, rgba(7,7,9,.2), transparent 30%, transparent 70%, rgba(7,7,9,.8)); mix-blend-mode: normal; }
+.status-card { position: absolute; z-index: 4; right: var(--section-pad); bottom: 22%; display: grid; gap: .45rem; padding: 1rem 1.15rem; border: 1px solid rgba(231,232,227,.16); background: rgba(10,10,14,.5); backdrop-filter: blur(10px); color: rgba(231,232,227,.7); }
+.status-card span { display: flex; align-items: center; justify-content: space-between; gap: 2.2rem; }
+.status-card span i { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px var(--lime); }
+.status-card strong { color: var(--pale); font-weight: 400; }
+.status-num { position: absolute; z-index: 4; right: var(--section-pad); top: 30%; text-align: right; color: rgba(231,232,227,.5); }
+.status-num b { display: block; font: 300 clamp(2.4rem, 4vw, 3.6rem) var(--mono); letter-spacing: 0; color: rgba(231,232,227,.3); }
+.power-copy { width: min(1120px, 100%); position: relative; z-index: 2; }
+.power-copy h1 { font-size: clamp(4.2rem, 9.8vw, 11rem); max-width: 10ch; margin: 2.2rem 0; }
+.power-line { display: block; width: max-content; overflow: visible; }
+.power-line-b { margin-left: .5ch; }
+.power-line-c { margin-left: 1.25ch; }
+.fault-word { --fault-core: #ff7a1a; --fault-mid: #d4481c; --fault-far: rgba(255,122,26,.42); display: inline-block; position: relative; isolation: isolate; color: transparent; -webkit-text-stroke: 1px rgba(255,122,26,.28); }
+.fault-word::before, .fault-word::after { content: attr(data-text); position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; color: var(--volt); transition: opacity 1.2s var(--ease), transform 1.5s var(--ease), filter 1.5s var(--ease); }
+.fault-word::before { filter: blur(9px); text-shadow: 0 0 18px var(--fault-core), 0 0 44px color-mix(in srgb, var(--fault-core) 90%, transparent), 0 0 92px color-mix(in srgb, var(--fault-mid) 75%, transparent), 0 0 150px var(--fault-far); }
+.fault-word::after { color: #fff6ee; filter: blur(2px); text-shadow: 0 0 7px #fff, 0 0 18px var(--fault-core), 0 0 38px color-mix(in srgb, var(--fault-core) 78%, transparent); }
+.power-readouts { display: flex; flex-wrap: wrap; gap: .6rem clamp(1.2rem, 4vw, 4rem); color: rgba(231,232,227,.42); }
+.power-deck { max-width: 31rem; margin-top: 1.6rem; font-size: clamp(.98rem, 1.15vw, 1.15rem); line-height: 1.7; color: rgba(231,232,227,.7); }
+.master-switch { position: absolute; z-index: 8; left: var(--section-pad); top: 17%; display: grid; justify-items: center; gap: .75rem; padding: .8rem; color: rgba(231,232,227,.42); cursor: pointer; }
+.master-switch::before { content: ''; position: absolute; inset: -.45rem; border: 1px solid rgba(231,232,227,.08); opacity: 0; transition: opacity .45s var(--ease); }
+.master-switch:hover::before, .master-switch:focus-visible::before { opacity: 1; }
+.master-switch i { display: block; width: 3.2rem; height: 6rem; border: 1px solid rgba(231,232,227,.22); border-radius: 2rem; position: relative; background: rgba(0,0,0,.25); box-shadow: inset 0 0 20px rgba(0,0,0,.68); }
+.master-switch i::after { content: ''; position: absolute; width: 2.1rem; height: 2.1rem; border-radius: 50%; left: .5rem; bottom: .5rem; background: #37383f; box-shadow: 0 0 0 1px rgba(231,232,227,.11); transition: transform .8s var(--ease), background .5s var(--ease), box-shadow .5s var(--ease); }
+.master-switch b { color: var(--volt); font-weight: 400; }
+.power-prompt { position: absolute; z-index: 8; left: calc(var(--section-pad) + 5.8rem); top: calc(17% + 4.4rem); color: rgba(231,232,227,.28); transition: opacity .5s; }
+.scroll-call { position: absolute; z-index: 5; bottom: 2rem; right: var(--section-pad); color: rgba(231,232,227,.42); }
+.scroll-arrow { display: inline-block; color: var(--volt); font-size: 1.2em; text-shadow: 0 0 5px var(--volt), 0 0 14px rgba(255,122,26,.72); transform: translateY(.04em); }
+.power-on.is-awaiting-power .power-grid { opacity: .035; transform: scale(.97); }
+.power-on.is-awaiting-power .power-ambient { opacity: .12; transform: scale(.65); }
+.power-on.is-awaiting-power .section-label, .power-on.is-awaiting-power .power-readouts, .power-on.is-awaiting-power .power-deck, .power-on.is-awaiting-power .status-card, .power-on.is-awaiting-power .status-num { opacity: .08; }
+.power-on.is-awaiting-power .power-line-a, .power-on.is-awaiting-power .power-line-b { opacity: 0; transform: translateY(1.2rem); }
+.power-on.is-awaiting-power .fault-word { opacity: .12; }
+.power-on.is-awaiting-power .hero-portrait img { filter: brightness(.1) saturate(0); }
+.power-on.is-awaiting-power .scroll-arrow { opacity: .24; }
+.power-on.is-powered .master-switch i::after { transform: translateY(-2.8rem); background: var(--lime); box-shadow: 0 0 6px #fff, 0 0 20px var(--lime), 0 0 44px rgba(200,240,74,.48); }
+.power-on.is-powered .master-switch b { color: var(--lime); text-shadow: 0 0 10px rgba(200,240,74,.7); }
+.power-on.is-powered .power-prompt { opacity: 0; }
+.power-on.is-neon-live .fault-word::before { opacity: .86; transform: scale(1.012); filter: blur(11px); }
+.power-on.is-neon-live .fault-word::after { opacity: .62; transform: scale(1.004); }
+
+/* 02 portfolio reveal */
+.hero { height: 100vh; position: relative; background: #0b0b0e; }
+.hero-stage { position: relative; height: 100vh; overflow: hidden; background: #0b0b0e; }
+.hero-photo { position: absolute; inset: 0; height: 100%; background: #08090d; }
+.hero-photo .room-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.room-poster-end { opacity: 0; }
+.hero-photo::before { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(10,10,13,.25), rgba(10,10,13,.66)); }
+.shutter { position: absolute; z-index: 4; top: 0; width: 50%; height: 100vh; overflow: hidden; background-color: var(--chalk); }
+.shutter-left { left: 0; }
+.shutter-right { right: 0; }
+.shutter-texture { position: absolute; inset: 0; display: block; opacity: .82; background-image: repeating-linear-gradient(0deg, transparent 0 20px, rgba(18,19,24,.08) 20px 21px); will-change: clip-path; }
+.shutter-left .shutter-texture { clip-path: inset(0 0 0 100%); }
+.shutter-right .shutter-texture { clip-path: inset(0 100% 0 0); }
+.hero-door-word { position: absolute; z-index: 5; top: 50%; left: 50%; width: 90vw; margin: 0; color: var(--ink); font-size: clamp(4.5rem, 13.2vw, 13.5rem); line-height: .82; text-align: center; white-space: nowrap; transform: translate(-50%, -50%); pointer-events: none; }
+.hero-copy { position: absolute; inset: 0; z-index: 3; height: 100vh; padding: 8.5rem var(--section-pad) 5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--pale); }
+.hero-copy .section-label { position: absolute; top: 8.5rem; left: var(--section-pad); }
+.hero-word { max-width: 90vw; font-size: clamp(4.5rem, 13.2vw, 13.5rem); white-space: nowrap; margin: 1.5rem 0 2rem; }
+.hero-deck { font-size: clamp(1rem, 1.4vw, 1.35rem); line-height: 1.6; margin: 0; }
+.hero-foot { position: absolute; z-index: 3; left: var(--section-pad); right: var(--section-pad); bottom: 2rem; display: flex; justify-content: space-between; gap: 1rem; color: rgba(231,232,227,.5); }
+
+/* 03 about */
+.about { height: 100vh; position: relative; overflow: hidden; padding: 10vh var(--section-pad); display: grid; grid-template-columns: .86fr 1.14fr; gap: 7vw; background: #10152a; color: var(--pale); }
+body.has-motion-pins .about { margin-top: -100vh; }
+.about-copy { align-self: center; position: relative; z-index: 5; height: max-content; }
+.about-title, .about-intro-title { font-size: clamp(3.5rem, 5.8vw, 6.9rem); line-height: .84; margin: 1.6rem 0 2.35rem; }
+.about-title-line, .about-intro-line { display: block; overflow: hidden; padding: .16em 0 .08em; margin-top: -.16em; }
+.about-title-line > span, .about-intro-line > span { display: block; white-space: nowrap; will-change: transform, opacity; }
+.about-title-line.accent { overflow: visible; }
+.about-title-line.accent > span, .about-intro-line.accent > span { color: var(--volt); font-size: 1.055em; letter-spacing: -.035em; text-shadow: 0 0 2px rgba(255,240,228,.9), 0 0 8px rgba(255,122,26,.92), 0 0 24px rgba(255,122,26,.58), 0 0 52px rgba(212,72,28,.34); }
+.about-bio { font-size: clamp(.94rem, 1.12vw, 1.14rem); line-height: 1.72; max-width: 40rem; margin-bottom: 1.65rem; }
+.about-bio-line { display: block; will-change: transform, opacity, filter; }
+.about-visual { height: 78vh; position: relative; z-index: 2; align-self: center; }
+.portrait { width: 68%; height: 72vh; margin-left: auto; }
+.screen-study { width: 60%; height: 36vh; position: absolute; left: 0; bottom: 8vh; border: 10px solid #e4e5df; transform: rotate(-3deg); box-shadow: 0 35px 80px rgba(0,0,0,.45); overflow: visible; }
+.screen-study img { position: relative; }
+.screen-study figcaption { position: absolute; left: 0; bottom: -2.3rem; color: rgba(231,232,227,.62); }
+
+/* 04 process */
+.anatomy { height: 100vh; min-height: 100vh; position: relative; overflow: hidden; color: var(--ink); background: var(--chalk); }
+.anatomy-head { position: absolute; z-index: 2; top: 0; left: 0; width: 100%; padding: 11vh var(--section-pad); }
+.anatomy h2 { font-size: clamp(4rem, 8.2vw, 9.5rem); line-height: .81; margin-top: 2rem; }
+.anatomy-title-line { display: block; will-change: opacity, filter; }
+.assembly { position: absolute; inset: 0; height: 100vh; overflow: hidden; }
+.assembly-wire { position: absolute; inset: 16% 5% auto; width: 90%; height: 68%; overflow: visible; }
+.assembly-wire path { fill: none; stroke: var(--volt); stroke-width: 3; filter: drop-shadow(0 0 8px rgba(255,122,26,.5)); }
+.assembly-wire circle { fill: var(--cobalt); }
+.part { position: absolute; width: min(20rem, 24vw); padding: 1.25rem; border: 1px solid rgba(18,19,24,.25); background: rgba(231,232,227,.88); backdrop-filter: blur(8px); box-shadow: 0 18px 40px rgba(18,19,24,.1); }
+.part span { color: var(--cobalt); }
+.part strong { display: block; font-family: var(--display); font-variation-settings: 'wdth' 112; text-transform: uppercase; font-size: 2rem; margin: .75rem 0; }
+.part small { line-height: 1.55; color: rgba(18,19,24,.62); }
+.part-1 { left: 7%; top: 62%; } .part-2 { left: 48%; top: 18%; } .part-3 { right: 27%; top: 64%; } .part-4 { right: 1%; top: 28%; }
+.a-portal { position: absolute; z-index: 1; inset: 0; opacity: 0; visibility: hidden; background: #0b0e1b; will-change: opacity; }
+.assembled-sign { position: absolute; z-index: 2; left: 50%; top: 49%; padding: .12em .16em .2em; transform: translate(-50%,-50%); transform-origin: center; font-size: clamp(13rem, 26vw, 31rem); line-height: 1; color: transparent; -webkit-text-stroke: 2px #b9c86a; opacity: .08; filter: drop-shadow(0 0 14px rgba(200,240,74,.3)); overflow: visible; will-change: transform, opacity; }
+
+/* 05 services */
+.night-index { height: 100vh; overflow: hidden; position: relative; background: #0b0e1b; padding-top: 8rem; }
+.index-head { padding: 0 var(--section-pad); display: flex; justify-content: space-between; gap: 2rem; }
+.index-needle { position: absolute; z-index: 4; top: 14.5%; left: 50%; width: 1.6rem; height: 3.15rem; color: var(--lime); transform: translateX(-50%); filter: drop-shadow(0 0 9px rgba(200,240,74,.7)); }
+.index-needle::before { content: ''; position: absolute; top: 0; left: 50%; width: .32rem; height: 1.85rem; border-radius: 99px 99px 0 0; background: currentColor; transform: translateX(-50%); }
+.index-needle::after { content: ''; position: absolute; left: 50%; bottom: .28rem; width: 0; height: 0; border-left: .7rem solid transparent; border-right: .7rem solid transparent; border-top: .9rem solid currentColor; transform: translateX(-50%); }
+.index-track { height: calc(100vh - 10rem); display: flex; align-items: center; gap: clamp(5rem, 8vw, 9rem); padding: 2rem 34vw; width: max-content; }
+.sign-card { --sign-core: #d6ff5c; --sign-halo: #6bb51a; width: max-content; flex: 0 0 max-content; opacity: .22; transition: opacity .25s linear, filter .25s linear; }
+.sign-card:nth-child(2) { --sign-core: #ff9a4a; --sign-halo: #e0400f; }
+.sign-card:nth-child(3) { --sign-core: #8ea0ff; --sign-halo: #3346ff; }
+.sign-card:nth-child(4) { --sign-core: #ffd66b; --sign-halo: #ff9d1f; }
+.sign-card:nth-child(5) { --sign-core: #ff7ab8; --sign-halo: #e0247a; }
+.sign-card:nth-child(6) { --sign-core: #74f0e4; --sign-halo: #12a6b8; }
+.sign-card h3 { width: max-content; max-width: none; font-size: clamp(5rem, 9vw, 10rem); margin: 1.2rem 0; color: transparent; -webkit-text-stroke: 1px rgba(231,232,227,.55); }
+.sign-card:nth-child(2) h3 { font-family: 'Anton', sans-serif; font-weight: 400; letter-spacing: .005em; font-variation-settings: normal; }
+.sign-card:nth-child(3) h3 { font-family: 'Syncopate', sans-serif; font-weight: 700; letter-spacing: -.065em; font-variation-settings: normal; }
+.sign-card:nth-child(4) h3 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; letter-spacing: -.04em; font-variation-settings: normal; }
+.sign-card:nth-child(5) h3 { font-family: 'Fredoka', sans-serif; font-weight: 600; letter-spacing: -.045em; font-variation-settings: normal; }
+.sign-card:nth-child(6) h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; letter-spacing: -.055em; font-variation-settings: normal; }
+.sign-card.is-active { opacity: 1; }
+.sign-card.is-active h3 { color: #fff; -webkit-text-stroke: 0; text-shadow: 0 0 5px #fff, 0 0 18px var(--sign-core), 0 0 48px var(--sign-halo); animation: index-neon-soft 4.9s linear infinite; }
+.sign-card:nth-child(2).is-active h3 { animation-name: index-neon-sputter; animation-duration: 5.6s; }
+.sign-card:nth-child(3).is-active h3 { animation-name: index-neon-breathe; animation-duration: 4.3s; }
+.sign-card:nth-child(4).is-active h3 { animation-name: index-neon-warm; animation-duration: 5.2s; }
+.sign-card:nth-child(5).is-active h3 { animation-name: index-neon-soft; animation-duration: 3.9s; animation-delay: -.8s; }
+.sign-card:nth-child(6).is-active h3 { animation-name: index-neon-sputter; animation-duration: 6.1s; animation-delay: -1.4s; }
+.sign-card p { color: rgba(231,232,227,.52); }
+@keyframes index-neon-soft { 0%, 17%, 19%, 62%, 64%, 100% { opacity: 1; filter: brightness(1); } 18% { opacity: .72; filter: brightness(.74); } 63% { opacity: .88; filter: brightness(.86); } }
+@keyframes index-neon-sputter { 0%, 8%, 10%, 12%, 56%, 58%, 100% { opacity: 1; filter: brightness(1); } 9%, 57% { opacity: .5; filter: brightness(.62); } 11% { opacity: .78; filter: brightness(.82); } }
+@keyframes index-neon-breathe { 0%, 100% { opacity: .96; filter: brightness(.94); } 42% { opacity: 1; filter: brightness(1.18); } 68% { opacity: .84; filter: brightness(.82); } }
+@keyframes index-neon-warm { 0%, 24%, 27%, 72%, 100% { opacity: 1; filter: brightness(1); } 25% { opacity: .65; filter: brightness(.7); } 26% { opacity: .92; filter: brightness(1.12); } 74% { opacity: .9; filter: brightness(.9); } }
+
+/* 06 work intro */
+.work-intro { height: 100vh; position: relative; overflow: hidden; color: var(--ink); background: var(--chalk); }
+.work-stage { position: relative; height: 100vh; padding: 10vh var(--section-pad) 4rem; background-image: linear-gradient(rgba(18,19,24,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(18,19,24,.035) 1px, transparent 1px); background-size: 100% 3.2rem, 8vw 100%; }
+.work-head { position: relative; z-index: 5; display: flex; justify-content: space-between; gap: 2rem; }
+.work-head > p:last-child { color: rgba(18,19,24,.48); }
+.work-big { position: absolute; z-index: 2; left: 50%; top: 52%; transform: translate(-50%, -50%); font-size: clamp(11rem, 25vw, 26rem); line-height: .72; letter-spacing: -.085em; color: transparent; -webkit-text-stroke: 1.5px rgba(18,19,24,.55); white-space: nowrap; }
+.work-big-sub { position: absolute; z-index: 2; left: 50%; bottom: 14vh; transform: translateX(-50%); color: var(--cobalt); text-align: center; }
+.work-status { position: absolute; z-index: 5; left: var(--section-pad); right: var(--section-pad); bottom: 4.25rem; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; color: rgba(18,19,24,.45); }
+.work-status i { height: 1px; background: rgba(18,19,24,.18); overflow: hidden; }
+.work-status b { display: block; width: 100%; height: 100%; background: var(--volt); transform: scaleX(0); transform-origin: left; box-shadow: 0 0 10px rgba(255,122,26,.45); }
+.rescues-intro { position: absolute; z-index: 8; inset: 0; height: 100%; overflow: hidden; color: var(--pale); pointer-events: none; }
+.rescue-swipe { position: absolute; z-index: 1; inset: 0; background: #141418; transform: scaleX(0); transform-origin: left; will-change: transform; }
+.rescue-swipe::after { content: ''; position: absolute; top: 0; right: 0; width: clamp(2rem, 7vw, 8rem); height: 100%; background: linear-gradient(90deg, transparent, rgba(255,122,26,.11)); box-shadow: 12px 0 38px rgba(255,122,26,.08); }
+.rescues-intro-content { position: relative; z-index: 2; height: 100%; padding: 8rem var(--section-pad) 5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.rescues-intro-content .section-label { position: absolute; top: 8.5rem; left: var(--section-pad); }
+.rescues-intro h2 { width: min(92vw, 90rem); font-size: clamp(4.8rem, 10.5vw, 12.5rem); line-height: .82; }
+.rescue-title-line { display: block; will-change: transform, opacity, filter; }
+.rescue-title-bright { overflow: hidden; padding: .06em 0 .12em; }
+.rescue-title-bright > span { display: block; color: var(--volt); text-shadow: 0 0 3px rgba(255,255,255,.7), 0 0 14px rgba(255,122,26,.38); will-change: transform, opacity; }
+
+/* 06 projects */
+.rescues { background: #141418; }
+.rescue { min-height: 100vh; position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(22rem, .75fr); isolation: isolate; background: #141418; border-top: 1px solid rgba(231,232,227,.16); }
+.rescue-b { grid-template-columns: minmax(22rem, .75fr) minmax(0, 1.25fr); background: #17171c; }
+.rescue-c { background: #101014; }
+.rescue-b .rescue-image { grid-column: 2; grid-row: 1; }
+.rescue-b .rescue-copy { grid-column: 1; grid-row: 1; }
+.rescue-image { height: 100vh; isolation: isolate; background: #0c0c10; }
+.rescue-image::before { content: ''; position: absolute; z-index: 0; inset: -2rem; background: var(--shot) center / cover no-repeat; filter: blur(24px) brightness(.42) saturate(.72); transform: scale(1.08); opacity: .82; }
+.rescue-shot { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; padding: 0 4%; filter: saturate(1.02) brightness(.9) contrast(1.04); }
+.rescue-image.photo img { object-fit: contain; }
+.before-layer { position: absolute; inset: 0; z-index: 3; backdrop-filter: grayscale(1) brightness(.47) contrast(1.15); -webkit-backdrop-filter: grayscale(1) brightness(.47) contrast(1.15); clip-path: inset(0 0 0 0); border-right: 1px solid var(--volt); }
+.rescue-b .before-layer { border-right: 0; border-left: 1px solid var(--lime); }
+.rescue-copy { padding: 15vh clamp(2.5rem, 5vw, 5.4rem); display: flex; flex-direction: column; justify-content: center; }
+.rescue-copy-inner { width: min(100%, 32rem); }
+.rescue-copy h3 { font-size: clamp(3.7rem, 6.3vw, 7.2rem); margin: 2rem 0; }
+.rescue-copy p { max-width: 28rem; line-height: 1.7; color: var(--dim); }
+.rescue-kicker { display: block; width: max-content; max-width: 100%; }
+.rescue-tags { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin: 1.6rem 0 2rem; color: rgba(231,232,227,.42); }
+.rescue-link { display: inline-flex; align-items: center; min-height: 44px; gap: .6rem; border-bottom: 1px solid currentColor; transition: color .35s var(--ease); }
+.rescue-a .rescue-kicker, .rescue-a .rescue-link { color: #ff8a3a; text-shadow: 0 0 11px rgba(255,122,26,.36); }
+.rescue-b .rescue-kicker, .rescue-b .rescue-link { color: #d2f45e; text-shadow: 0 0 11px rgba(200,240,74,.32); }
+.rescue-c .rescue-kicker, .rescue-c .rescue-link { color: #8ea0ff; text-shadow: 0 0 11px rgba(74,99,255,.4); }
+.rescue-link:hover { color: #fff; }
+.rescue-link.is-soon { color: rgba(231,232,227,.4); text-shadow: none; border-bottom-style: dashed; }
+
+/* 07 process text */
+.pattern-room { height: 100vh; position: relative; overflow: hidden; background: #0d0d10; color: var(--pale); }
+.pattern-photo { position: absolute; inset: 0; height: 100%; }
+.pattern-photo img { filter: brightness(.72) saturate(.78) contrast(1.16); transform: scale(1.025); }
+.pattern-photo::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(9,9,12,.9) 0%, rgba(9,9,12,.7) 38%, rgba(9,9,12,.24) 72%, rgba(9,9,12,.12) 100%), linear-gradient(180deg, rgba(9,9,12,.18), rgba(9,9,12,.45)); }
+.pattern-copy { position: absolute; z-index: 3; inset: 0; height: 100%; padding: 12vh var(--section-pad); display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
+.pattern-copy .section-label { color: rgba(242,241,236,.74); }
+.pattern-copy h2 { width: min(80vw, 72rem); font-size: clamp(4.5rem, 9.5vw, 11.5rem); margin: 2rem 0; }
+.pattern-title-line { display: block; width: max-content; max-width: 100%; will-change: transform, opacity, filter; }
+.pattern-title-line.accent { color: #ff8a3a; text-shadow: 0 0 2px rgba(255,240,228,.55), 0 0 16px rgba(255,122,26,.34); }
+.pattern-copy > p:last-child { max-width: 34rem; line-height: 1.7; color: rgba(242,241,236,.68); }
+.pattern-readout { position: absolute; z-index: 5; left: var(--section-pad); right: var(--section-pad); bottom: 2rem; display: flex; justify-content: space-between; gap: 1rem; color: rgba(242,241,236,.52); }
+.pattern-readout b { color: var(--volt); font-weight: 400; }
+
+/* 08 attention */
+.missing { height: 100vh; position: relative; overflow: hidden; background: #111115; }
+.missing > .section-label { position: absolute; top: 12vh; left: var(--section-pad); }
+.missing-word { position: absolute; inset: 0; height: 100%; display: flex; justify-content: center; align-items: center; font-size: clamp(4rem, 14vw, 16rem); white-space: nowrap; }
+.missing-word span { color: #fff; text-shadow: 0 0 4px #fff, 0 0 16px var(--volt), 0 0 55px var(--cobalt); }
+.missing-line { position: absolute; z-index: 3; left: var(--section-pad); bottom: 30vh; font-size: clamp(1.5rem, 3vw, 3.4rem); line-height: 1.25; }
+.fault { position: absolute; right: var(--section-pad); bottom: 30vh; width: min(26rem, 38vw); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; color: rgba(231,232,227,.44); }
+.fault i { height: 1px; background: currentColor; }
+.fault b { color: var(--volt); font-weight: 400; }
+
+/* 09 clean code */
+.motel { height: 100vh; position: relative; overflow: hidden; background: #070912; }
+.motel-photo, .motel-overlay, .motel-copy { position: absolute; inset: 0; height: 100%; }
+.motel-photo { z-index: 1; }
+.motel-photo img { filter: brightness(.31) saturate(.5) blur(5px); transform: scale(1.04); }
+.motel-overlay { z-index: 2; background: linear-gradient(90deg, rgba(5,7,14,.86), rgba(5,7,14,.16)); pointer-events: none; }
+.motel-copy { z-index: 3; padding: 11vh var(--section-pad); display: flex; flex-direction: column; justify-content: center; }
+.motel-copy h2 { font-size: clamp(5rem, 13vw, 15rem); margin: 2rem 0; }
+.motel-copy h2 span { color: transparent; -webkit-text-stroke: 1px rgba(231,232,227,.35); }
+.motel-copy h2 b { font-weight: inherit; }
+.motel-copy p { line-height: 1.7; font-size: clamp(1rem, 1.4vw, 1.3rem); }
+.diagnostic { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 3rem; color: rgba(231,232,227,.38); }
+.diagnostic span.is-live { color: var(--lime); text-shadow: 0 0 12px var(--lime); }
+
+/* 10 contact */
+.inquire { min-height: 100vh; position: relative; overflow: hidden; padding: 12vh var(--section-pad) 7rem; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: center; background: #0c0b0f; }
+.cta-glow { position: absolute; width: min(70vw, 850px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255,122,26,.28), rgba(74,99,255,.14) 35%, transparent 70%); filter: blur(25px); }
+.inquire > *:not(.cta-glow) { position: relative; z-index: 2; }
+.inquire h2 { font-size: clamp(4.2rem, 9.6vw, 11.5rem); margin: 2rem 0 1.4rem; text-wrap: balance; }
+.inquire > p:not(.section-label) { line-height: 1.8; color: var(--dim); margin-bottom: 1.8rem; }
+.cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.cta-row .ghost { border-color: rgba(231,232,227,.3); color: rgba(231,232,227,.7); }
+.keeping-word, .keeping-mark { display: inline-block; }
+.keeping-mark { color: #ffe2b8; text-shadow: 0 0 3px #fff, 0 0 12px #ff9d1f, 0 0 36px rgba(255,157,31,.68); }
+.inquire.is-signal-live .keeping-word { animation: keeping-signal 4.6s linear infinite; }
+.inquire.is-signal-live .keeping-mark { animation: question-signal 3.2s linear .45s infinite; }
+.footer-row { position: absolute !important; left: var(--section-pad); right: var(--section-pad); bottom: 2rem; display: flex; justify-content: space-between; gap: 1rem; color: rgba(231,232,227,.42); }
+@keyframes keeping-signal {
+  0%, 8% { color: #fff8f2; opacity: 1; text-shadow: 0 0 3px #fff, 0 0 11px #ff7a1a, 0 0 34px rgba(255,122,26,.72), 0 0 68px rgba(74,99,255,.36); }
+  9% { color: rgba(255,248,242,.3); opacity: .42; text-shadow: none; }
+  10%, 22% { color: #f8ffe6; opacity: 1; text-shadow: 0 0 3px #fff, 0 0 12px #c8f04a, 0 0 38px rgba(200,240,74,.62), 0 0 74px rgba(74,99,255,.3); }
+  23% { color: rgba(248,255,230,.4); opacity: .58; text-shadow: 0 0 7px rgba(200,240,74,.28); }
+  24%, 48% { color: #eef0ff; opacity: 1; text-shadow: 0 0 3px #fff, 0 0 12px #4a63ff, 0 0 40px rgba(74,99,255,.76), 0 0 82px rgba(255,122,26,.24); }
+  49%, 50% { color: rgba(238,240,255,.25); opacity: .35; text-shadow: none; }
+  51%, 76% { color: #fff8f2; opacity: 1; text-shadow: 0 0 3px #fff, 0 0 11px #ff7a1a, 0 0 34px rgba(255,122,26,.72), 0 0 68px rgba(74,99,255,.36); }
+  77% { color: rgba(255,248,242,.48); opacity: .64; text-shadow: 0 0 8px rgba(255,122,26,.32); }
+  78%, 100% { color: #f8ffe6; opacity: 1; text-shadow: 0 0 3px #fff, 0 0 12px #c8f04a, 0 0 38px rgba(200,240,74,.62), 0 0 74px rgba(74,99,255,.3); }
+}
+@keyframes question-signal {
+  0%, 12%, 15%, 66%, 100% { color: #ffe2b8; opacity: 1; text-shadow: 0 0 3px #fff, 0 0 12px #ff9d1f, 0 0 36px rgba(255,157,31,.68); }
+  13% { color: rgba(255,226,184,.35); opacity: .48; text-shadow: none; }
+  14% { color: #fff4dc; opacity: 1; text-shadow: 0 0 4px #fff, 0 0 16px #ff7a1a, 0 0 42px rgba(255,122,26,.74); }
+  68%, 82% { color: #f4ffd6; opacity: 1; text-shadow: 0 0 3px #fff, 0 0 13px #c8f04a, 0 0 40px rgba(200,240,74,.6); }
+}
+
+/* mobile */
+@media (max-width: 780px) {
+  .site-head { padding: 1rem; row-gap: .7rem; }
+  .head-studio { grid-column: 2; display: flex; gap: .25rem; font-size: .42rem; letter-spacing: .1em; white-space: nowrap; }
+  .head-nav { width: 100%; justify-content: space-between; overflow-x: auto; padding: .42rem .55rem; }
+  .head-nav a { padding: .7rem .32rem; }
+  .head-link { padding: .58rem .72rem; min-height: 44px; display: inline-flex; align-items: center; }
+  .head-studio { display: none !important; }
+  .head-right { gap: .4rem; }
+  .lang-switch button { min-width: 2.1rem; min-height: 2.4rem; padding: .3rem .35rem; }
+  .circuit-meter { left: 1rem; bottom: .9rem; }
+  .cursor-dot, .cursor-ring { display: none !important; }
+  body.has-cursor, body.has-cursor a, body.has-cursor button { cursor: auto; }
+  .power-copy h1, .hero-word, .rescues-intro h2 { font-size: clamp(3.4rem, 16vw, 7rem); }
+  .about h2, .anatomy h2, .pattern-copy h2, .inquire h2 { font-size: clamp(2.6rem, 12.2vw, 6rem); }
+  .power-on { padding-top: 13rem; align-items: end; padding-bottom: 6rem; }
+  .power-copy h1 { font-size: clamp(3rem, 14.5vw, 6rem); }
+  .power-line-b { margin-left: .15ch; } .power-line-c { margin-left: .35ch; }
+  .hero-portrait { right: 0; width: 100%; -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 85%); mask-image: linear-gradient(180deg, #000 0%, #000 30%, transparent 70%); opacity: .5; }
+  .hero-portrait img { object-position: 72% 15%; }
+  .status-card, .status-num { display: none; }
+  .power-readouts { flex-direction: column; gap: .45rem; }
+  .master-switch { top: 7.6rem; left: 1rem; transform: scale(.84); transform-origin: top left; }
+  .power-prompt { left: 6rem; top: 10.8rem; }
+  .scroll-call { max-width: 13rem; text-align: right; }
+  .hero-copy { padding: 9rem 1rem 4rem; } .hero-copy .section-label { top: 8rem; left: 1rem; }
+  .hero-word { max-width: 94vw; font-size: clamp(3.4rem, 15vw, 7rem); }
+  .hero-foot { left: 1rem; right: 1rem; flex-direction: column; gap: .6rem; }
+  .shutter, .hero-door-word { display: none; }
+  .room-poster-start { opacity: 0; } .room-poster-end { opacity: 1; }
+  .scene-blinds, .about-intro-overlay { display: none; }
+  .about { height: auto; min-height: 100vh; overflow: visible; grid-template-columns: 1fr; padding: 10vh 1rem; }
+  .about-title { font-size: clamp(2.6rem, 12.2vw, 6rem); }
+  .about-visual { height: 75vh; } .portrait { width: 88%; height: 65vh; } .screen-study { width: 72%; height: 26vh; bottom: 5vh; }
+  .anatomy { height: auto; min-height: auto; overflow: visible; padding: 10vh 1rem; }
+  .anatomy-head { position: relative; padding: 0; }
+  .assembly { position: relative; height: auto; display: grid; gap: 1rem; padding-top: 4rem; }
+  .assembly-wire, .assembled-sign, .a-portal { display: none; }
+  .part { position: relative; inset: auto; width: 100%; }
+  .night-index { height: auto; padding: 9rem 1rem 5rem; }
+  .index-head { padding: 0; display: block; } .index-needle { display: none; }
+  .index-track { width: auto; height: auto; display: grid; padding: 4rem 0 0; }
+  .sign-card { width: 100%; opacity: 1; border-top: 1px solid var(--hair); padding: 2rem 0; }
+  .sign-card h3, .sign-card.is-active h3 { width: auto; font-size: clamp(3rem, 13vw, 5rem); color: #fff; -webkit-text-stroke: 0; text-shadow: 0 0 5px #fff, 0 0 18px var(--sign-core), 0 0 48px var(--sign-halo); animation: none; }
+  .work-intro { height: auto; min-height: auto; overflow: visible; }
+  .work-stage { height: auto; padding: 10vh 1rem 0; }
+  .work-head { display: block; } .work-head > p:last-child { margin-top: .7rem; }
+  .work-big, .work-big-sub, .work-status { display: none; }
+  .rescues-intro { position: relative; inset: auto; height: auto; min-height: 72vh; margin: 4rem -1rem 0; background: #141418; }
+  .rescue-swipe { display: none; }
+  .rescues-intro-content { min-height: 72vh; padding: 8rem 1rem 5rem; }
+  .rescues-intro-content .section-label { top: 6.5rem; left: 1rem; }
+  .rescue-title-line, .rescue-title-bright > span { opacity: 1; visibility: visible; filter: none; transform: none; }
+  .rescue, .rescue-b { grid-template-columns: 1fr; }
+  .rescue-b .rescue-image, .rescue-b .rescue-copy { grid-column: auto; grid-row: auto; }
+  .rescue-image { height: 46vh; } .rescue-copy { padding: 3rem 1rem 5rem; } .before-layer { display: none; }
+  .rescue-copy h3 { font-size: clamp(2.8rem, 12vw, 4.5rem); }
+  .pattern-room, .missing, .motel { height: auto; min-height: 100vh; }
+  .pattern-photo, .pattern-copy, .motel-photo, .motel-overlay, .motel-copy { position: relative; height: 100vh; }
+  .pattern-copy { margin-top: -100vh; padding: 7rem 1rem; }
+  .pattern-copy h2 { width: 100%; }
+  .pattern-readout { left: 1rem; right: 1rem; flex-direction: column; gap: .5rem; }
+  .missing { padding: 8rem 1rem; } .missing > .section-label { position: relative; inset: auto; }
+  .missing-word { position: relative; height: 50vh; font-size: 13.5vw; }
+  .missing-line, .fault { position: relative; inset: auto; margin-top: 2rem; width: 100%; }
+  .motel-overlay { margin-top: -100vh; } .motel-copy { margin-top: -100vh; padding: 7rem 1rem; }
+  .motel-copy h2 { font-size: clamp(4rem, 22vw, 8rem); }
+  .inquire { padding: 8rem 1rem 6rem; }
+  .footer-row { position: relative !important; inset: auto; margin-top: 5rem; flex-direction: column; gap: .75rem; }
+}
+@media (max-width: 480px) {
+  .head-studio i, .head-studio span { display: none; }
+  .head-studio { font-size: .5rem; letter-spacing: .14em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  body::before, .cursor-dot, .cursor-ring { display: none !important; }
+}
+/* static mode: reduced motion or ?static */
+.static-mode .power-on .power-line-a, .static-mode .power-on .power-line-b { opacity: 1; transform: none; }
+.static-mode .fault-word { opacity: 1 !important; color: #fff8f2; text-shadow: 0 0 4px #fff, 0 0 16px var(--volt); }
+.static-mode .hero-portrait img { filter: none !important; }
+.static-mode .shutter, .static-mode .hero-door-word, .static-mode .scene-blinds, .static-mode .about-intro-overlay, .static-mode .before-layer, .static-mode .rescue-swipe { display: none; }
+.static-mode .room-poster-start { opacity: 0; } .static-mode .room-poster-end { opacity: 1; }
+.static-mode .hero-word { color: #fff; -webkit-text-stroke: 0; text-shadow: 0 0 4px #fff, 0 0 16px var(--volt), 0 0 50px var(--cobalt); }
+.static-mode .about { height: auto; min-height: 100vh; }
+.static-mode .anatomy { height: auto; min-height: auto; overflow: visible; padding: 12vh var(--section-pad); }
+.static-mode .anatomy-head { position: relative; padding: 0; }
+.static-mode .assembly { position: relative; height: 90vh; }
+.static-mode .night-index { height: auto; min-height: 100vh; }
+.static-mode .index-track { width: auto; flex-wrap: wrap; padding: 3rem var(--section-pad); height: auto; }
+.static-mode .sign-card { opacity: 1; }
+.static-mode .sign-card h3 { color: #fff; -webkit-text-stroke: 0; text-shadow: 0 0 5px #fff, 0 0 18px var(--sign-core), 0 0 48px var(--sign-halo); }
+.static-mode .work-big, .static-mode .work-big-sub, .static-mode .work-status { display: none; }
+.static-mode .work-intro { height: auto; }
+.static-mode .work-stage { height: auto; }
+.static-mode .rescues-intro { position: relative; height: 80vh; margin: 4rem calc(var(--section-pad) * -1) 0; background: #141418; }
+.static-mode .motel-photo img { filter: brightness(.55) saturate(.85); }
+.static-mode .motel-copy h2 span, .static-mode .missing-word span { color: #fff; -webkit-text-stroke: 0; text-shadow: 0 0 12px var(--volt); }
+</style>
+<script>
+try { if (sessionStorage.getItem('folio-resume') !== null) { document.documentElement.classList.add('is-resuming'); setTimeout(() => document.documentElement.classList.remove('is-resuming'), 5000); } } catch (e) {}
+</script>
+</head>
+<body class="is-loading power-is-off">
+<div class="lang-cover" aria-hidden="true"></div>
+
+<div class="power-loader" aria-hidden="true">
+  <div class="loader-board">
+    <p class="mono">BUILD PIPELINE / RAFAEL STUDIO</p>
+    <div class="loader-breakers">
+      <span><i></i><b class="mono">HTML</b></span><span><i></i><b class="mono">CSS</b></span>
+      <span><i></i><b class="mono">JS</b></span><span><i></i><b class="mono">UX</b></span>
+      <span><i></i><b class="mono">UI</b></span><span><i></i><b class="mono">SEO</b></span>
+    </div>
+    <div class="loader-status mono"><span data-loader-state>COMPILING ASSETS</span><strong data-loader-count>000%</strong></div>
+  </div>
+</div>
+
+<header class="site-head">
+  <a class="head-mark" href="#top">RAFAEL<i>.</i></a>
+  <span class="head-studio mono"><b>UX/UI</b><i>/</i><span>WEB DESIGNER</span></span>
+  <div class="head-right">
+    <div class="lang-switch mono" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="pt" lang="pt-BR">PT</button><button type="button" data-lang="es" lang="es">ES</button></div>
+    <a class="head-link mono" href="https://www.upwork.com/freelancers/~011cad6df542fea37a" target="_blank" rel="noopener">HIRE ME</a>
+  </div>
+  <nav class="head-nav mono" aria-label="Section navigation">
+    <a href="#about" data-nav-link>ABOUT</a>
+    <a href="#process" data-nav-link>PROCESS</a>
+    <a href="#services" data-nav-link>SERVICES</a>
+    <a href="#work" data-nav-link data-nav-end="#attention">WORK</a>
+    <a href="#contact" data-nav-link>CONTACT</a>
+  </nav>
+</header>
+
+<div class="circuit-meter" aria-hidden="true"><span class="mono">LOADED</span><span class="meter-track"><i class="meter-fill"></i></span><span class="meter-count mono">00</span></div>
+<div class="scene-blinds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<div class="about-intro-overlay" aria-hidden="true">
+  <div class="about-intro-copy">
+    <p class="section-label mono">03 / THE DESIGNER</p>
+    <div class="display about-intro-title"><span class="about-intro-line"><span>I design</span></span><span class="about-intro-line"><span>sites that</span></span><span class="about-intro-line accent"><span>Perform.</span></span></div>
+    <p class="about-bio about-intro-spacer">I'm Rafael Loeblein, a designer with more than 15 years of experience. I started in graphic and product design, then moved into UX/UI, designing interfaces and style guides for large software development companies. That path gave me a strong visual sense, a sharp eye for detail and a real passion for technology. Today I bring it all to websites: I plan, design and build every page myself, with no agency overhead.</p>
+    <p class="mono muted about-meta about-intro-spacer">15+ YEARS · GRAPHIC DESIGN → UX/UI → WEB · BASED IN BRAZIL · WORKS WORLDWIDE</p>
+  </div>
+</div>
+
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<main id="top">
+  <!-- 01 / HERO -->
+  <section class="power-on is-awaiting-power" id="power" data-chapter="01">
+    <div class="power-grid" aria-hidden="true"></div>
+    <div class="power-ambient" aria-hidden="true"></div>
+    <figure class="hero-portrait photo"><img src="imagens/rafael-hero-c.jpg" alt="Portrait of Rafael Loeblein, UX/UI designer, lit in orange and blue"></figure>
+    <div class="status-card mono"><span>STUDIO STATUS <i></i></span><strong>ACCEPTING PROJECTS</strong><strong>15+ YEARS IN DESIGN</strong><strong>2026 / REMOTE</strong></div>
+    <div class="power-copy">
+      <p class="section-label mono">01 / AVAILABLE FOR NEW PROJECTS</p>
+      <h1 class="display" aria-label="Websites that feel alive.">
+        <span class="power-line power-line-a">Websites</span>
+        <span class="power-line power-line-b">that feel</span>
+        <span class="power-line power-line-c"><span class="accent fault-word" data-text="alive.">alive.</span></span>
+      </h1>
+      <div class="power-readouts mono"><span>GRAPHIC → UX/UI → WEB</span><span>DETAIL-OBSESSED</span><span>BRAZIL / WORLDWIDE</span></div>
+      <p class="power-deck">Crafting digital experiences that merge design and technology. From landing pages to full websites, I design and build it all.</p>
+    </div>
+    <button class="master-switch" type="button" aria-pressed="false" aria-label="Switch the site live">
+      <span class="mono">SITE</span><i aria-hidden="true"></i><b class="mono" data-power-state>OFF</b>
+    </button>
+    <span class="power-prompt mono">FLIP TO GO LIVE</span>
+    <span class="scroll-call mono"><span data-scroll-copy>LAUNCH REQUIRED</span> <span class="scroll-arrow" aria-hidden="true">↓</span></span>
+  </section>
+
+  <!-- 02 / PORTFOLIO REVEAL -->
+  <section class="hero" id="portfolio" data-chapter="02">
+    <div class="hero-stage">
+      <div class="hero-photo photo">
+        <img class="room-poster room-poster-start" src="imagens/studio-dark.jpg" alt="Rafael's design studio at night before the screens turn on">
+        <img class="room-poster room-poster-end" src="imagens/studio-lit.jpg" alt="" aria-hidden="true">
+      </div>
+      <div class="hero-copy">
+        <p class="section-label mono">02 / SELECTED WORK / 2026</p>
+        <h2 class="display hero-word tube-outline">Portfolio</h2>
+        <p class="hero-deck">Websites designed and built by Rafael Loeblein<br>for brands that want to look as good as they are.</p>
+      </div>
+      <div class="shutter shutter-left" aria-hidden="true"><span class="shutter-texture"></span></div><div class="shutter shutter-right" aria-hidden="true"><span class="shutter-texture"></span></div>
+      <h2 class="display hero-door-word" aria-hidden="true">Portfolio</h2>
+      <div class="hero-foot mono"><span>UX/UI DESIGNER / UTC−3</span><span>DESIGNED / BUILT / ANIMATED / LAUNCHED</span></div>
+    </div>
+  </section>
+
+  <!-- 03 / ABOUT -->
+  <section class="about" id="about" data-chapter="03">
+    <div class="about-copy">
+      <p class="section-label mono">03 / THE DESIGNER</p>
+      <h2 class="display about-title"><span class="about-title-line"><span>I design</span></span><span class="about-title-line"><span>sites that</span></span><span class="about-title-line accent"><span>Perform.</span></span></h2>
+      <p class="about-bio">I'm Rafael Loeblein, a designer with more than 15 years of experience. I started in graphic and product design, then moved into UX/UI, designing interfaces and style guides for large software development companies. That path gave me a strong visual sense, a sharp eye for detail and a real passion for technology. Today I bring it all to websites: I plan, design and build every page myself, with no agency overhead.</p>
+      <p class="mono muted about-meta">15+ YEARS · GRAPHIC DESIGN → UX/UI → WEB · BASED IN BRAZIL · WORKS WORLDWIDE</p>
+    </div>
+    <div class="about-visual">
+      <figure class="portrait photo"><img src="imagens/rafael-about.jpg" alt="Rafael Loeblein at his desk in the studio"></figure>
+      <figure class="screen-study photo"><img src="imagens/screen-build.jpg" alt="A computer screen showing a website layout being built"><figcaption class="mono">BUILD IN PROGRESS / 02:14 AM</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 04 / PROCESS -->
+  <section class="anatomy" id="process" data-chapter="04">
+    <div class="anatomy-head">
+      <p class="section-label mono">04 / ANATOMY OF A WEBSITE</p>
+      <h2 class="display"><span class="anatomy-title-line">A website is</span><span class="anatomy-title-line">a clear</span><span class="anatomy-title-line cobalt">argument.</span></h2>
+    </div>
+    <div class="assembly">
+      <svg class="assembly-wire" viewBox="0 0 900 440" aria-hidden="true">
+        <path id="assembly-current" d="M54 306 C165 306 135 104 275 104 S390 342 492 342 C590 342 612 116 720 116 C758 116 780 160 804 190 L850 246"></path>
+        <circle cx="54" cy="306" r="9"></circle><circle cx="850" cy="246" r="9"></circle>
+      </svg>
+      <article class="part part-1"><span class="mono">01 / STRATEGY</span><strong>Structure</strong><small>Goals, audience and the shortest path to your call to action.</small></article>
+      <article class="part part-2"><span class="mono">02 / DESIGN</span><strong>Interface</strong><small>Typography, color and layout that feel premium and on-brand.</small></article>
+      <article class="part part-3"><span class="mono">03 / BUILD</span><strong>Code</strong><small>Responsive, fast and animated with care. No bloated templates.</small></article>
+      <article class="part part-4"><span class="mono">04 / LAUNCH</span><strong>Live site</strong><small>Hosting, domain, basic SEO and a clean handoff.</small></article>
+      <div class="a-portal" aria-hidden="true"></div>
+      <div class="assembled-sign display" aria-hidden="true">R</div>
+    </div>
+  </section>
+
+  <!-- 05 / SERVICES -->
+  <section class="night-index" id="services" data-chapter="05">
+    <div class="index-head"><p class="section-label mono">05 / WHAT I BUILD</p><p class="mono muted">SIX FORMATS / ONE STANDARD / SCROLL TO BROWSE</p></div>
+    <span class="index-needle" aria-hidden="true"></span>
+    <div class="index-track">
+      <article class="sign-card"><span class="card-no mono">S-01 / CONVERSION</span><h3 class="display">Landing<br>Pages</h3><p>Campaigns, launches and lead capture</p></article>
+      <article class="sign-card"><span class="card-no mono">S-02 / AUTHORITY</span><h3 class="display">Company<br>Websites</h3><p>Institutional sites for clinics, firms and studios</p></article>
+      <article class="sign-card"><span class="card-no mono">S-03 / SINGLE SCROLL</span><h3 class="display">One<br>Pages</h3><p>The whole story on one focused page</p></article>
+      <article class="sign-card"><span class="card-no mono">S-04 / SHOWCASE</span><h3 class="display">Portfolios</h3><p>For creatives, architects and freelancers</p></article>
+      <article class="sign-card"><span class="card-no mono">S-05 / PRODUCT</span><h3 class="display">SaaS<br>Sites</h3><p>Product pages for software and apps</p></article>
+      <article class="sign-card"><span class="card-no mono">S-06 / REFRESH</span><h3 class="display">Redesigns</h3><p>Your current site, rebuilt and modernized</p></article>
+    </div>
+  </section>
+
+  <!-- 06 / WORK INTRO -->
+  <section class="work-intro" id="work" data-chapter="06">
+    <div class="work-stage">
+      <div class="work-head"><p class="section-label mono">06 / THE WORK</p><p class="mono">FOUR CONCEPT BUILDS / DESIGNED + DEVELOPED</p></div>
+      <p class="display work-big" aria-hidden="true">Work</p>
+      <p class="mono work-big-sub" aria-hidden="true">EVERY PROJECT STARTS AS A BLANK CANVAS</p>
+      <div class="work-status mono" aria-hidden="true"><span>BUILD LOG</span><i><b></b></i><span>SCROLL / OPEN THE CASES</span></div>
+      <div class="rescues-intro">
+        <div class="rescue-swipe" aria-hidden="true"></div>
+        <div class="rescues-intro-content">
+          <p class="section-label mono">06 / SELECTED WORK</p>
+          <h2 class="display"><span class="rescue-title-line rescue-title-dark">Started blank.</span><span class="rescue-title-line rescue-title-bright"><span>Shipped live.</span></span></h2>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 / PROJECTS -->
+  <section class="rescues" id="projects" data-chapter="06">
+    <article class="rescue rescue-a">
+      <div class="rescue-image photo" style="--shot:url(imagens/work-orvalis.jpg)"><img class="rescue-shot" src="imagens/work-orvalis.jpg" alt="Orvalis website: dark hero with glowing orange rings and a data dashboard" loading="lazy"><span class="before-layer"></span></div>
+      <div class="rescue-copy"><div class="rescue-copy-inner">
+        <span class="rescue-kicker mono">P-01 / ORVALIS / SAAS PLATFORM</span>
+        <h3 class="display">Data that feels calm.</h3>
+        <p>A product site for a live operations platform: glowing shader hero, product dashboard preview and a pricing flow built to convert trial sign-ups.</p>
+        <div class="rescue-tags mono"><span>CONCEPT</span><span>ENGLISH</span><span>GSAP + SHADER</span></div>
+        <a class="rescue-link mono" href="https://orvalis-data.vercel.app" target="_blank" rel="noopener">VIEW LIVE SITE →</a>
+      </div></div>
+    </article>
+    <article class="rescue rescue-b">
+      <div class="rescue-image photo" style="--shot:url(imagens/work-rubra.jpg)"><img class="rescue-shot" src="imagens/work-rubra.jpg" alt="Rubra website: pink hero with a kombucha can surrounded by hibiscus flowers" loading="lazy"><span class="before-layer"></span></div>
+      <div class="rescue-copy"><div class="rescue-copy-inner">
+        <span class="rescue-kicker mono">P-02 / RUBRA / BEVERAGE BRAND</span>
+        <h3 class="display">Bold enough to taste.</h3>
+        <p>A playful brand site for a sparkling hibiscus kombucha: animated can, illustrated flowers, flavor switcher and recipes that keep visitors scrolling.</p>
+        <div class="rescue-tags mono"><span>CONCEPT</span><span>ENGLISH</span><span>E-COMMERCE READY</span></div>
+        <a class="rescue-link mono" href="https://rubra-kombucha.vercel.app" target="_blank" rel="noopener">VIEW LIVE SITE →</a>
+      </div></div>
+    </article>
+    <article class="rescue rescue-c">
+      <div class="rescue-image photo" style="--shot:url(imagens/work-orla.jpg)"><img class="rescue-shot" src="imagens/work-orla.jpg" alt="Orla Dermatology website: light hero with an elegant serif headline and treatment photos" loading="lazy"><span class="before-layer"></span></div>
+      <div class="rescue-copy"><div class="rescue-copy-inner">
+        <span class="rescue-kicker mono">P-03 / ORLA / DERMATOLOGY CLINIC</span>
+        <h3 class="display">Care, without the rush.</h3>
+        <p>A company website for a dermatology clinic: calm editorial typography, treatment tabs, the doctor's profile and a clear booking path.</p>
+        <div class="rescue-tags mono"><span>CONCEPT</span><span>ENGLISH</span><span>COMPANY WEBSITE</span></div>
+        <a class="rescue-link mono" href="https://orla-dermatologia.vercel.app" target="_blank" rel="noopener">VIEW LIVE SITE →</a>
+      </div></div>
+    </article>
+    <article class="rescue rescue-b">
+      <div class="rescue-image photo" style="--shot:url(imagens/work-halvern.jpg)"><img class="rescue-shot" src="imagens/work-halvern.jpg" alt="Halvern website: a modern house at night with the headline Light, from within" loading="lazy"><span class="before-layer"></span></div>
+      <div class="rescue-copy"><div class="rescue-copy-inner">
+        <span class="rescue-kicker mono">P-04 / HALVERN / ARCHITECTURE &amp; BUILD</span>
+        <h3 class="display">Houses at golden hour.</h3>
+        <p>A premium website for an architecture and construction studio: cinematic scroll, project gallery, build methods and a consultation form.</p>
+        <div class="rescue-tags mono"><span>CONCEPT</span><span>ENGLISH</span><span>SCROLL FILM</span></div>
+        <a class="rescue-link mono" href="https://halvern-architecture.vercel.app" target="_blank" rel="noopener">VIEW LIVE SITE →</a>
+      </div></div>
+    </article>
+  </section>
+
+  <!-- 07 / METHOD -->
+  <section class="pattern-room" id="method" data-chapter="07">
+    <div class="pattern-photo photo"><img src="imagens/wireframes.jpg" alt="Website wireframes and layout planning" loading="lazy"></div>
+    <div class="pattern-copy"><p class="section-label mono">07 / THE METHOD</p><h2 class="display"><span class="pattern-title-line">Every site</span><span class="pattern-title-line">starts</span><span class="pattern-title-line accent">with a plan.</span></h2><p>Structure first, pixels second.<br>Every layout is planned before a single line of code.</p></div>
+    <div class="pattern-readout mono"><span>WIREFRAME 04 / 06</span><span>GRID 12 COL</span><span>STATUS: <b>APPROVED</b></span></div>
+  </section>
+
+  <!-- 08 / ATTENTION -->
+  <section class="missing" id="attention" data-chapter="08">
+    <p class="section-label mono">08 / FIRST IMPRESSIONS</p>
+    <div class="missing-word display" aria-label="Attention"><span>A</span><span>T</span><span>T</span><span>E</span><span>N</span><span>T</span><span>I</span><span>O</span><span>N</span></div>
+    <p class="missing-line">Visitors decide in seconds.<br>A dated site loses them one letter at a time.</p>
+    <div class="fault mono"><span>BOUNCE CHECK</span><i></i><b>LOST</b></div>
+  </section>
+
+  <!-- 09 / CLEAN CODE -->
+  <section class="motel" id="quality" data-chapter="09">
+    <div class="motel-photo photo"><img src="imagens/devices.jpg" alt="The same website shown on a laptop, a tablet and a phone" loading="lazy"></div>
+    <div class="motel-overlay"></div>
+    <div class="motel-copy"><p class="section-label mono">09 / BUILT RIGHT / EVERY SCREEN</p><h2 class="display" aria-label="Clean code"><span>C</span><span>L</span><span>E</span><span>A</span><span>N</span><br><b><span>C</span><span>O</span><span>D</span><span>E</span></b></h2><p>Pixel-perfect on desktop, tablet and phone.<br>Fast to load, easy to update, ready to grow.</p><div class="diagnostic mono"><span>01 RESPONSIVE</span><span>02 ACCESSIBLE</span><span>03 FAST LOAD</span><span>04 SEO READY</span></div></div>
+  </section>
+
+  <!-- 10 / CONTACT -->
+  <footer class="inquire" id="contact" data-chapter="10">
+    <div class="cta-glow" aria-hidden="true"></div>
+    <p class="section-label mono">10 / LET'S BUILD</p>
+    <h2 class="display">Have a project<br>worth <span class="neon-text keeping-word">launching</span><span class="keeping-mark">?</span></h2>
+    <p>Tell me about your business, your goals and your deadline.<br>I'll reply with a clear plan and a quote.</p>
+    <div class="cta-row">
+      <a href="https://www.upwork.com/freelancers/~011cad6df542fea37a" target="_blank" rel="noopener" class="magnetic mono" data-magnetic>HIRE ME ON UPWORK →</a>
+      <a href="mailto:loeblein.design@gmail.com" class="magnetic mono ghost" data-magnetic>LOEBLEIN.DESIGN@GMAIL.COM</a>
+    </div>
+    <div class="footer-row mono"><span>© 2026 RAFAEL LOEBLEIN</span><span>UX/UI DESIGN &amp; WEB DEVELOPMENT</span><span>BRAZIL · UTC−3</span></div>
+  </footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+/* i18n: English is the markup. PT and ES replace it before any animation reads the text. */
+(() => {
+  const L = ['en', 'pt', 'es'];
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const fromUrl = new URLSearchParams(location.search).get('lang');
+  const fromNav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  let lang = L.includes(fromUrl) ? fromUrl : (L.includes(store.get('folio-lang')) ? store.get('folio-lang') : (L.includes(fromNav) ? fromNav : 'en'));
+
+  const STR = {
+    en: { compiling: 'COMPILING ASSETS', buildOk: 'BUILD OK / AWAITING LAUNCH', scrollLive: 'SCROLL TO SEE THE WORK', launchReq: 'LAUNCH REQUIRED', live: 'The site is live', word: 'ATTENTION', clean: ['CLEAN', 'CODE'] },
+    pt: { compiling: 'COMPILANDO ARQUIVOS', buildOk: 'BUILD OK / AGUARDANDO LANÇAMENTO', scrollLive: 'ROLE PARA VER OS PROJETOS', launchReq: 'LANÇAMENTO PENDENTE', live: 'O site está no ar', word: 'ATENÇÃO', clean: ['CÓDIGO', 'LIMPO'] },
+    es: { compiling: 'COMPILANDO ARCHIVOS', buildOk: 'BUILD OK / ESPERANDO LANZAMIENTO', scrollLive: 'DESLIZA PARA VER LOS PROYECTOS', launchReq: 'LANZAMIENTO PENDIENTE', live: 'El sitio está en vivo', word: 'ATENCIÓN', clean: ['CÓDIGO', 'LIMPIO'] },
+  };
+
+  // [selector, pt, es, mode] — mode: html (default) | text | alt | aria
+  const T = [
+    ['title', 'Rafael Loeblein — Designer UX/UI e Desenvolvedor Web', 'Rafael Loeblein — Diseñador UX/UI y Desarrollador Web', 'text'],
+    ['.head-studio > span', 'WEB DESIGNER', 'DISEÑADOR WEB'],
+    ['.head-link', 'CONTRATE', 'CONTRÁTAME'],
+    ['.head-nav a[href="#about"]', 'SOBRE', 'SOBRE MÍ'],
+    ['.head-nav a[href="#process"]', 'PROCESSO', 'PROCESO'],
+    ['.head-nav a[href="#services"]', 'SERVIÇOS', 'SERVICIOS'],
+    ['.head-nav a[href="#work"]', 'PROJETOS', 'PROYECTOS'],
+    ['.head-nav a[href="#contact"]', 'CONTATO', 'CONTACTO'],
+    ['.circuit-meter > span:first-child', 'CARREGADO', 'CARGADO'],
+    ['.loader-board > p', 'PIPELINE DE BUILD / ESTÚDIO RAFAEL', 'PIPELINE DE BUILD / ESTUDIO RAFAEL'],
+    ['[data-loader-state]', STR.pt.compiling, STR.es.compiling],
+    // 01 hero
+    ['.power-copy h1', 'Sites que parecem vivos.', 'Webs que se sienten vivas.', 'aria'],
+    ['.power-on .section-label', '01 / DISPONÍVEL PARA NOVOS PROJETOS', '01 / DISPONIBLE PARA NUEVOS PROYECTOS'],
+    ['.power-line-a', 'Sites que', 'Webs que'],
+    ['.power-line-c .fault-word', 'vivos.', 'vivas.'],
+    ['.power-line-b', 'parecem', 'se sienten'],
+    ['.power-readouts', '<span>DESIGN GRÁFICO → UX/UI → WEB</span><span>OBCECADO POR DETALHES</span><span>BRASIL / MUNDO</span>', '<span>DISEÑO GRÁFICO → UX/UI → WEB</span><span>OBSESIONADO CON LOS DETALLES</span><span>BRASIL / MUNDO</span>'],
+    ['.power-deck', 'Crio experiências digitais que unem design e tecnologia. De landing pages a sites completos, eu desenho e desenvolvo tudo.', 'Creo experiencias digitales que unen diseño y tecnología. Desde landing pages hasta sitios completos, diseño y desarrollo todo.'],
+    ['.status-card', '<span>STATUS DO ESTÚDIO <i></i></span><strong>ACEITANDO PROJETOS</strong><strong>15+ ANOS EM DESIGN</strong><strong>2026 / REMOTO</strong>', '<span>ESTADO DEL ESTUDIO <i></i></span><strong>ACEPTANDO PROYECTOS</strong><strong>15+ AÑOS EN DISEÑO</strong><strong>2026 / REMOTO</strong>'],
+    ['.power-prompt', 'LIGUE PARA COLOCAR NO AR', 'ENCIENDE PARA PUBLICAR'],
+    ['[data-scroll-copy]', STR.pt.launchReq, STR.es.launchReq],
+    ['.master-switch', 'Colocar o site no ar', 'Publicar el sitio', 'aria'],
+    ['.hero-portrait img', 'Retrato de Rafael Loeblein, designer UX/UI, de boné, óculos escuros e fones', 'Retrato de Rafael Loeblein, diseñador UX/UI, con gorra, gafas de sol y auriculares', 'alt'],
+    // 02 portfolio
+    ['.hero-copy .section-label', '02 / TRABALHOS SELECIONADOS / 2026', '02 / TRABAJOS SELECCIONADOS / 2026'],
+    ['.hero-word, .hero-door-word', 'Portfólio', 'Portafolio', 'text'],
+    ['.hero-deck', 'Sites criados e desenvolvidos por Rafael Loeblein<br>para marcas que querem parecer tão boas quanto são.', 'Sitios diseñados y desarrollados por Rafael Loeblein<br>para marcas que quieren verse tan bien como son.'],
+    ['.hero-foot', '<span>DESIGNER UX/UI / UTC−3</span><span>DESENHADO / DESENVOLVIDO / ANIMADO / PUBLICADO</span>', '<span>DISEÑADOR UX/UI / UTC−3</span><span>DISEÑADO / DESARROLLADO / ANIMADO / PUBLICADO</span>'],
+    ['.room-poster-start', 'Estúdio de design do Rafael à noite, antes de as telas acenderem', 'Estudio de diseño de Rafael de noche, antes de que se enciendan las pantallas', 'alt'],
+    // 03 about
+    ['.about-intro-copy .section-label, .about-copy .section-label', '03 / O DESIGNER', '03 / EL DISEÑADOR'],
+    ['.about-intro-line:nth-child(1) > span, .about-title-line:nth-child(1) > span', 'Eu crio', 'Diseño'],
+    ['.about-intro-line:nth-child(2) > span, .about-title-line:nth-child(2) > span', 'sites que', 'webs que'],
+    ['.about-intro-line:nth-child(3) > span, .about-title-line:nth-child(3) > span', 'Vendem.', 'Venden.'],
+    ['.about-bio', 'Sou Rafael Loeblein, designer com mais de 15 anos de experiência. Comecei no design gráfico e de produto e depois migrei para UX/UI, criando interfaces e guias de estilo para grandes empresas de desenvolvimento de software. Essa trajetória me deu um forte senso visual, um olhar atento aos detalhes e uma verdadeira paixão por tecnologia. Hoje levo tudo isso para sites: eu planejo, desenho e desenvolvo cada página, sem a estrutura de uma agência.', 'Soy Rafael Loeblein, diseñador con más de 15 años de experiencia. Empecé en el diseño gráfico y de producto y luego pasé a UX/UI, diseñando interfaces y guías de estilo para grandes empresas de desarrollo de software. Ese camino me dio un fuerte sentido visual, una mirada atenta a los detalles y una verdadera pasión por la tecnología. Hoy llevo todo eso a los sitios web: planifico, diseño y desarrollo cada página, sin los costos de una agencia.'],
+    ['.about-meta', '15+ ANOS · DESIGN GRÁFICO → UX/UI → WEB · BRASIL · ATENDO NO MUNDO TODO', '15+ AÑOS · DISEÑO GRÁFICO → UX/UI → WEB · BRASIL · TRABAJO EN TODO EL MUNDO'],
+    ['.portrait img', 'Rafael Loeblein trabalhando no estúdio', 'Rafael Loeblein trabajando en el estudio', 'alt'],
+    ['.screen-study img', 'Tela de computador mostrando o layout de um site sendo construído', 'Pantalla de computadora con el diseño de un sitio en construcción', 'alt'],
+    ['.screen-study figcaption', 'CONSTRUÇÃO EM ANDAMENTO / 02:14', 'EN CONSTRUCCIÓN / 02:14'],
+    // 04 process
+    ['.anatomy-head .section-label', '04 / ANATOMIA DE UM SITE', '04 / ANATOMÍA DE UNA WEB'],
+    ['.anatomy-title-line:nth-child(1)', 'Um site é', 'Una web es'],
+    ['.anatomy-title-line:nth-child(2)', 'uma ideia', 'una idea'],
+    ['.anatomy-title-line:nth-child(3)', 'clara.', 'clara.'],
+    ['.part-1', '<span class="mono">01 / ESTRATÉGIA</span><strong>Estrutura</strong><small>Objetivos, público e o caminho mais curto até a sua chamada para ação.</small>', '<span class="mono">01 / ESTRATEGIA</span><strong>Estructura</strong><small>Objetivos, público y el camino más corto hacia tu llamada a la acción.</small>'],
+    ['.part-2', '<span class="mono">02 / DESIGN</span><strong>Interface</strong><small>Tipografia, cores e layout com cara premium e fiéis à marca.</small>', '<span class="mono">02 / DISEÑO</span><strong>Interfaz</strong><small>Tipografía, color y diseño con aspecto premium y fieles a la marca.</small>'],
+    ['.part-3', '<span class="mono">03 / DESENVOLVIMENTO</span><strong>Código</strong><small>Responsivo, rápido e animado com cuidado. Sem templates pesados.</small>', '<span class="mono">03 / DESARROLLO</span><strong>Código</strong><small>Responsive, rápido y animado con cuidado. Sin plantillas pesadas.</small>'],
+    ['.part-4', '<span class="mono">04 / LANÇAMENTO</span><strong>Site no ar</strong><small>Hospedagem, domínio, SEO básico e uma entrega organizada.</small>', '<span class="mono">04 / LANZAMIENTO</span><strong>Web en vivo</strong><small>Hosting, dominio, SEO básico y una entrega ordenada.</small>'],
+    // 05 services
+    ['.index-head', '<p class="section-label mono">05 / O QUE EU CRIO</p><p class="mono muted">SEIS FORMATOS / UM PADRÃO / ROLE PARA VER</p>', '<p class="section-label mono">05 / LO QUE CREO</p><p class="mono muted">SEIS FORMATOS / UN ESTÁNDAR / DESLIZA PARA VER</p>'],
+    ['.sign-card:nth-child(1)', '<span class="card-no mono">S-01 / CONVERSÃO</span><h3 class="display">Landing<br>Pages</h3><p>Campanhas, lançamentos e captação de leads</p>', '<span class="card-no mono">S-01 / CONVERSIÓN</span><h3 class="display">Landing<br>Pages</h3><p>Campañas, lanzamientos y captación de leads</p>'],
+    ['.sign-card:nth-child(2)', '<span class="card-no mono">S-02 / AUTORIDADE</span><h3 class="display">Sites<br>Institucionais</h3><p>Para clínicas, escritórios e estúdios</p>', '<span class="card-no mono">S-02 / AUTORIDAD</span><h3 class="display">Sitios<br>Corporativos</h3><p>Para clínicas, despachos y estudios</p>'],
+    ['.sign-card:nth-child(3)', '<span class="card-no mono">S-03 / ROLAGEM ÚNICA</span><h3 class="display">One<br>Pages</h3><p>Toda a história em uma página focada</p>', '<span class="card-no mono">S-03 / UN SOLO SCROLL</span><h3 class="display">One<br>Pages</h3><p>Toda la historia en una sola página</p>'],
+    ['.sign-card:nth-child(4)', '<span class="card-no mono">S-04 / VITRINE</span><h3 class="display">Portfólios</h3><p>Para criativos, arquitetos e freelancers</p>', '<span class="card-no mono">S-04 / VITRINA</span><h3 class="display">Portafolios</h3><p>Para creativos, arquitectos y freelancers</p>'],
+    ['.sign-card:nth-child(5)', '<span class="card-no mono">S-05 / PRODUTO</span><h3 class="display">Sites<br>SaaS</h3><p>Páginas de produto para softwares e apps</p>', '<span class="card-no mono">S-05 / PRODUCTO</span><h3 class="display">Sitios<br>SaaS</h3><p>Páginas de producto para software y apps</p>'],
+    ['.sign-card:nth-child(6)', '<span class="card-no mono">S-06 / RENOVAÇÃO</span><h3 class="display">Redesign</h3><p>Seu site atual, refeito e modernizado</p>', '<span class="card-no mono">S-06 / RENOVACIÓN</span><h3 class="display">Rediseños</h3><p>Tu sitio actual, rehecho y modernizado</p>'],
+    // 06 work
+    ['.work-head', '<p class="section-label mono">06 / OS PROJETOS</p><p class="mono">QUATRO PROJETOS CONCEITUAIS / DESIGN + DESENVOLVIMENTO</p>', '<p class="section-label mono">06 / LOS PROYECTOS</p><p class="mono">CUATRO PROYECTOS CONCEPTUALES / DISEÑO + DESARROLLO</p>'],
+    ['.work-big', 'Cases', 'Casos', 'text'],
+    ['.work-big-sub', 'TODO PROJETO COMEÇA COMO UMA TELA EM BRANCO', 'TODO PROYECTO EMPIEZA COMO UN LIENZO EN BLANCO'],
+    ['.work-status', '<span>REGISTRO</span><i><b></b></i><span>ROLE / ABRA OS CASES</span>', '<span>REGISTRO</span><i><b></b></i><span>DESLIZA / ABRE LOS CASOS</span>'],
+    ['.rescues-intro .section-label', '06 / TRABALHOS SELECIONADOS', '06 / TRABAJOS SELECCIONADOS'],
+    ['.rescue-title-dark', 'Tela em branco.', 'Lienzo en blanco.'],
+    ['.rescue-title-bright > span', 'Site no ar.', 'Web en vivo.'],
+    ['.rescue-link[href^="http"]', 'VER SITE NO AR →', 'VER SITIO EN VIVO →'],
+    ['.rescue:nth-child(1) .rescue-kicker', 'P-01 / ORVALIS / PLATAFORMA SAAS', 'P-01 / ORVALIS / PLATAFORMA SAAS'],
+    ['.rescue:nth-child(1) h3', 'Dados com calma.', 'Datos con calma.'],
+    ['.rescue:nth-child(1) .rescue-copy p', 'Site de produto para uma plataforma de operações em tempo real: hero com shader luminoso, prévia do dashboard e um fluxo de preços feito para converter testes grátis.', 'Sitio de producto para una plataforma de operaciones en tiempo real: hero con shader luminoso, vista previa del dashboard y un flujo de precios pensado para convertir pruebas gratis.'],
+    ['.rescue:nth-child(1) .rescue-tags', '<span>CONCEITO</span><span>INGLÊS</span><span>GSAP + SHADER</span>', '<span>CONCEPTO</span><span>INGLÉS</span><span>GSAP + SHADER</span>'],
+    ['.rescue:nth-child(2) .rescue-kicker', 'P-02 / RUBRA / MARCA DE BEBIDAS', 'P-02 / RUBRA / MARCA DE BEBIDAS'],
+    ['.rescue:nth-child(2) h3', 'Ousado até no sabor.', 'Audaz hasta en el sabor.'],
+    ['.rescue:nth-child(2) .rescue-copy p', 'Site de marca divertido para uma kombucha de hibisco com gás: lata animada, flores ilustradas, seletor de sabores e receitas que mantêm o visitante rolando.', 'Sitio de marca divertido para una kombucha de hibisco con gas: lata animada, flores ilustradas, selector de sabores y recetas que mantienen al visitante haciendo scroll.'],
+    ['.rescue:nth-child(2) .rescue-tags', '<span>CONCEITO</span><span>INGLÊS</span><span>PRONTO PARA E-COMMERCE</span>', '<span>CONCEPTO</span><span>INGLÉS</span><span>LISTO PARA E-COMMERCE</span>'],
+    ['.rescue:nth-child(3) .rescue-kicker', 'P-03 / ORLA / CLÍNICA DE DERMATOLOGIA', 'P-03 / ORLA / CLÍNICA DERMATOLÓGICA'],
+    ['.rescue:nth-child(3) h3', 'Cuidado sem pressa.', 'Cuidado sin prisa.'],
+    ['.rescue:nth-child(3) .rescue-copy p', 'Site institucional para uma clínica de dermatologia: tipografia editorial e calma, abas de tratamentos, perfil da médica e um caminho claro para agendar.', 'Sitio corporativo para una clínica dermatológica: tipografía editorial y serena, pestañas de tratamientos, perfil de la doctora y un camino claro para reservar.'],
+    ['.rescue:nth-child(3) .rescue-tags', '<span>CONCEITO</span><span>INGLÊS</span><span>SITE INSTITUCIONAL</span>', '<span>CONCEPTO</span><span>INGLÉS</span><span>SITIO CORPORATIVO</span>'],
+    ['.rescue:nth-child(4) .rescue-kicker', 'P-04 / HALVERN / ARQUITETURA &amp; CONSTRUÇÃO', 'P-04 / HALVERN / ARQUITECTURA Y CONSTRUCCIÓN'],
+    ['.rescue:nth-child(4) h3', 'Casas na hora dourada.', 'Casas en la hora dorada.'],
+    ['.rescue:nth-child(4) .rescue-copy p', 'Site premium para um estúdio de arquitetura e construção: scroll cinematográfico, galeria de projetos, métodos construtivos e formulário de consulta.', 'Sitio premium para un estudio de arquitectura y construcción: scroll cinematográfico, galería de proyectos, métodos constructivos y formulario de consulta.'],
+    ['.rescue:nth-child(4) .rescue-tags', '<span>CONCEITO</span><span>INGLÊS</span><span>SCROLL CINEMATOGRÁFICO</span>', '<span>CONCEPTO</span><span>INGLÉS</span><span>SCROLL CINEMATOGRÁFICO</span>'],
+    // 07 method
+    ['.pattern-copy .section-label', '07 / O MÉTODO', '07 / EL MÉTODO'],
+    ['.pattern-title-line:nth-child(1)', 'Todo site', 'Toda web'],
+    ['.pattern-title-line:nth-child(2)', 'começa', 'empieza'],
+    ['.pattern-title-line:nth-child(3)', 'com um plano.', 'con un plan.'],
+    ['.pattern-copy > p:last-child', 'Primeiro a estrutura, depois os pixels.<br>Todo layout é planejado antes da primeira linha de código.', 'Primero la estructura, después los píxeles.<br>Cada layout se planifica antes de la primera línea de código.'],
+    ['.pattern-readout', '<span>WIREFRAME 04 / 06</span><span>GRID 12 COL</span><span>STATUS: <b>APROVADO</b></span>', '<span>WIREFRAME 04 / 06</span><span>GRID 12 COL</span><span>ESTADO: <b>APROBADO</b></span>'],
+    ['.pattern-photo img', 'Wireframes e planejamento de layout de sites', 'Wireframes y planificación de diseño web', 'alt'],
+    // 08 attention
+    ['.missing > .section-label', '08 / PRIMEIRA IMPRESSÃO', '08 / PRIMERA IMPRESIÓN'],
+    ['.missing-line', 'Visitantes decidem em segundos.<br>Um site ultrapassado perde cada um, letra por letra.', 'Los visitantes deciden en segundos.<br>Un sitio anticuado los pierde letra por letra.'],
+    ['.fault', '<span>TAXA DE REJEIÇÃO</span><i></i><b>PERDIDO</b>', '<span>TASA DE REBOTE</span><i></i><b>PERDIDO</b>'],
+    // 09 clean code
+    ['.motel-copy .section-label', '09 / FEITO DIREITO / EM TODA TELA', '09 / BIEN HECHO / EN CADA PANTALLA'],
+    ['.motel-copy > p:not(.section-label)', 'Perfeito no desktop, tablet e celular.<br>Rápido, fácil de atualizar e pronto para crescer.', 'Perfecto en escritorio, tablet y móvil.<br>Rápido, fácil de actualizar y listo para crecer.'],
+    ['.diagnostic', '<span>01 RESPONSIVO</span><span>02 ACESSÍVEL</span><span>03 CARREGA RÁPIDO</span><span>04 PRONTO PARA SEO</span>', '<span>01 RESPONSIVE</span><span>02 ACCESIBLE</span><span>03 CARGA RÁPIDA</span><span>04 LISTO PARA SEO</span>'],
+    ['.motel-photo img', 'O mesmo site em um notebook, um tablet e um celular', 'El mismo sitio en una laptop, una tablet y un móvil', 'alt'],
+    // 10 contact
+    ['.inquire > .section-label', '10 / VAMOS CRIAR', '10 / CREEMOS JUNTOS'],
+    ['.inquire h2', 'Tem um projeto<br>para <span class="neon-text keeping-word">decolar</span><span class="keeping-mark">?</span>', '¿Un proyecto<br>por <span class="neon-text keeping-word">despegar</span><span class="keeping-mark">?</span>'],
+    ['.inquire > p:not(.section-label)', 'Me conte sobre o seu negócio, seus objetivos e seu prazo.<br>Eu respondo com um plano claro e um orçamento.', 'Cuéntame sobre tu negocio, tus objetivos y tu plazo.<br>Te respondo con un plan claro y un presupuesto.'],
+    ['.cta-row a:first-child', 'ME CONTRATE NA UPWORK →', 'CONTRÁTAME EN UPWORK →'],
+    ['.footer-row', '<span>© 2026 RAFAEL LOEBLEIN</span><span>DESIGN UX/UI &amp; DESENVOLVIMENTO WEB</span><span>BRASIL · UTC−3</span>', '<span>© 2026 RAFAEL LOEBLEIN</span><span>DISEÑO UX/UI Y DESARROLLO WEB</span><span>BRASIL · UTC−3</span>'],
+  ];
+  const META = {
+    pt: 'Rafael Loeblein: designer UX/UI do Brasil com mais de 15 anos em design. Cria e desenvolve landing pages, sites institucionais, one pages e portfólios.',
+    es: 'Rafael Loeblein: diseñador UX/UI de Brasil con más de 15 años en diseño. Diseña y desarrolla landing pages, sitios corporativos, one pages y portafolios.',
+  };
+
+  const letters = (word) => [...word].map((c) => `<span>${c}</span>`).join('');
+  const apply = () => {
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+    if (lang !== 'en') {
+      const i = lang === 'pt' ? 1 : 2;
+      T.forEach((row) => {
+        const mode = row[3] || 'html';
+        document.querySelectorAll(row[0]).forEach((el) => {
+          if (mode === 'text') el.textContent = row[i];
+          else if (mode === 'alt') el.setAttribute('alt', row[i]);
+          else if (mode === 'aria') el.setAttribute('aria-label', row[i]);
+          else el.innerHTML = row[i];
+        });
+      });
+      const fw = document.querySelector('.fault-word');
+      if (fw) fw.dataset.text = fw.textContent;
+      const md = document.querySelector('meta[name="description"]');
+      if (md) md.setAttribute('content', META[lang]);
+      const s = STR[lang];
+      const mw = document.querySelector('.missing-word');
+      mw.innerHTML = letters(s.word); mw.setAttribute('aria-label', s.word);
+      const ch = document.querySelector('.motel-copy h2');
+      ch.innerHTML = `${letters(s.clean[0])}<br><b>${letters(s.clean[1])}</b>`; ch.setAttribute('aria-label', s.clean.join(' '));
+    }
+    document.querySelectorAll('.lang-switch button').forEach((b) => {
+      const on = b.dataset.lang === lang;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+      b.addEventListener('click', () => {
+        if (b.dataset.lang === lang) return;
+        store.set('folio-lang', b.dataset.lang);
+        try { sessionStorage.setItem('folio-resume', String(Math.round(scrollY))); } catch (e) {}
+        const u = new URL(location.href); u.searchParams.set('lang', b.dataset.lang); document.querySelector('.lang-cover').classList.add('is-on'); setTimeout(() => { location.href = u.toString(); }, 320);
+      });
+    });
+  };
+  apply();
+  window.I18N = { lang, t: (k) => STR[lang][k] };
+})();
+</script>
+<script>
+(() => {
+  const STATIC = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('static') || !window.gsap || !window.ScrollTrigger;
+  const MOBILE = matchMedia('(max-width: 780px)').matches || matchMedia('(pointer: coarse)').matches;
+  const EASE = 'expo.out';
+  let lenis = null;
+
+  if (STATIC) document.body.classList.add('static-mode');
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    if (window.SplitText) gsap.registerPlugin(SplitText);
+    gsap.defaults({ ease: EASE });
+  }
+  if (!STATIC && window.Lenis) {
+    lenis = new Lenis({ duration: 1.7, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  // progress meter
+  const fill = document.querySelector('.meter-fill');
+  const count = document.querySelector('.meter-count');
+  const updateMeter = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, scrollY / max) : 0;
+    if (fill) fill.style.transform = `scaleX(${p})`;
+    if (count) count.textContent = String(Math.round(p * 100)).padStart(2, '0');
+  };
+  addEventListener('scroll', updateMeter, { passive: true });
+  updateMeter();
+
+  // nav
+  const navLinks = [...document.querySelectorAll('[data-nav-link]')];
+  const setActiveNav = (activeLink) => navLinks.forEach((link) => {
+    const on = link === activeLink;
+    link.classList.toggle('is-active', on);
+    if (on) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
+  });
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    const id = link.getAttribute('href');
+    if (id.length < 2) return;
+    const target = document.querySelector(id);
+    if (!target) return;
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (link.matches('[data-nav-link]')) setActiveNav(link);
+      if (window.FolioGoLive) window.FolioGoLive();
+      if (lenis && lenis.isStopped) lenis.start();
+      const fn = window.FolioNav && window.FolioNav[id];
+      const dest = fn ? fn() : target;
+      if (lenis) lenis.scrollTo(dest, { duration: 1.35, offset: 0, force: true });
+      else if (typeof dest === 'number') scrollTo({ top: dest, behavior: STATIC ? 'auto' : 'smooth' });
+      else dest.scrollIntoView({ behavior: STATIC ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+  if (window.ScrollTrigger) navLinks.forEach((link) => {
+    const target = document.querySelector(link.getAttribute('href'));
+    const endEl = document.querySelector(link.dataset.navEnd || link.getAttribute('href'));
+    if (target) ScrollTrigger.create({ trigger: target, start: 'top 55%', endTrigger: endEl, end: 'bottom 45%', onToggle: (self) => { if (self.isActive) setActiveNav(link); } });
+  });
+
+  // custom cursor
+  if (!STATIC && !MOBILE) {
+    document.body.classList.add('has-cursor');
+    const dot = document.querySelector('.cursor-dot');
+    const ring = document.querySelector('.cursor-ring');
+    const dotX = gsap.quickTo(dot, 'x', { duration: .16, ease: EASE });
+    const dotY = gsap.quickTo(dot, 'y', { duration: .16, ease: EASE });
+    const ringX = gsap.quickTo(ring, 'x', { duration: .62, ease: EASE });
+    const ringY = gsap.quickTo(ring, 'y', { duration: .62, ease: EASE });
+    addEventListener('pointermove', (e) => { dotX(e.clientX); dotY(e.clientY); ringX(e.clientX); ringY(e.clientY); });
+    document.querySelectorAll('a, button').forEach((el) => {
+      el.addEventListener('pointerenter', () => ring.classList.add('is-hover'));
+      el.addEventListener('pointerleave', () => ring.classList.remove('is-hover'));
+    });
+  }
+
+  const setupMagnetic = () => {
+    if (STATIC || MOBILE) return;
+    document.querySelectorAll('[data-magnetic]').forEach((btn) => {
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        gsap.to(btn, { x: (e.clientX - r.left - r.width / 2) * .28, y: (e.clientY - r.top - r.height / 2) * .28, duration: .45 });
+      });
+      btn.addEventListener('pointerleave', () => gsap.to(btn, { x: 0, y: 0, duration: .7 }));
+    });
+  };
+
+  window.Folio = { STATIC, MOBILE, EASE, lenis, setupMagnetic };
+})();
+</script>
+<script>
+/* Scenes: free motion uses expo.out; scrubbed timelines use ease none. */
+document.addEventListener('DOMContentLoaded', async () => {
+  const { STATIC, MOBILE, EASE, lenis, setupMagnetic } = window.Folio;
+  const powerSection = document.querySelector('.power-on');
+  const powerSwitch = document.querySelector('.master-switch');
+  const powerState = document.querySelector('[data-power-state]');
+  const scrollCallText = document.querySelector('[data-scroll-copy]');
+  const faultWord = document.querySelector('.fault-word');
+  const loader = document.querySelector('.power-loader');
+  const loaderCount = document.querySelector('[data-loader-count]');
+  const loaderState = document.querySelector('[data-loader-state]');
+
+  if (STATIC) {
+    loader.remove();
+    document.body.classList.remove('is-loading', 'power-is-off');
+    powerSection.classList.remove('is-awaiting-power');
+    powerSection.classList.add('is-powered', 'is-neon-live');
+    powerSwitch.setAttribute('aria-pressed', 'true');
+    powerState.textContent = 'LIVE';
+    scrollCallText.textContent = I18N.t('scrollLive');
+    document.querySelectorAll('.diagnostic span').forEach((el) => el.classList.add('is-live'));
+    try { const y = sessionStorage.getItem('folio-resume'); sessionStorage.removeItem('folio-resume'); if (y !== null) scrollTo(0, Number(y) || 0); } catch (e) {}
+    requestAnimationFrame(() => document.documentElement.classList.remove('is-resuming'));
+    return;
+  }
+
+  await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1400))]);
+  const imagesReady = Promise.all([...document.images].slice(0, 3).map((img) => {
+    if (img.complete) return img.decode ? img.decode().catch(() => undefined) : undefined;
+    return new Promise((res) => { img.addEventListener('load', res, { once: true }); img.addEventListener('error', res, { once: true }); });
+  }));
+
+  let beginFaultSignal = () => {};
+  let scheduleAutoLaunch = () => {};
+  let released = false;
+  const release = () => {
+    if (released) return;
+    released = true;
+    loader.remove();
+    document.body.classList.remove('is-loading');
+    ScrollTrigger.refresh();
+    gsap.delayedCall(.12, beginFaultSignal);
+    scheduleAutoLaunch();
+  };
+  setTimeout(release, 7200);
+  if (lenis) lenis.stop();
+
+  // 01 loader: build pipeline
+  const progress = { n: 0 };
+  const breakers = gsap.utils.toArray('.loader-breakers span');
+  const showCount = () => { loaderCount.textContent = `${String(Math.round(progress.n)).padStart(3, '0')}%`; };
+  const lt = gsap.timeline({ onComplete: () => imagesReady.finally(release) });
+  lt.to(progress, { n: 100, duration: 2.6, ease: 'power2.inOut', onUpdate: showCount }, .3);
+  breakers.forEach((b, i) => lt.call(() => b.classList.add('is-on'), null, .45 + i * .32));
+  lt.call(() => { loaderState.textContent = I18N.t('buildOk'); }, null, 2.72)
+    .to(breakers, { opacity: .18, duration: .18, stagger: { each: .07, from: 'end' }, ease: 'power1.in' }, 3.45)
+    .to({}, { duration: .36 }, 4.1)
+    .to('.loader-board', { autoAlpha: 0, scale: .97, duration: .78, ease: EASE }, 4.46)
+    .to(loader, { autoAlpha: 0, duration: 1.1, ease: EASE }, 4.54);
+
+  setupMagnetic();
+
+  // 01 hero: the word flickers like a faulty tube until the site goes live
+  let faultFlicker;
+  let faultSignalActive = false;
+  const startFaultFlicker = () => {
+    if (!faultWord || powerSection.classList.contains('is-powered')) return;
+    faultSignalActive = true;
+    const flashes = gsap.utils.random(3, 7, 1);
+    const cycle = gsap.timeline({ onComplete: () => { if (faultSignalActive) faultFlicker = gsap.delayedCall(gsap.utils.random(.14, 1.35), startFaultFlicker); } });
+    cycle.set(faultWord, { opacity: .08, color: 'transparent', textShadow: 'none' });
+    for (let i = 0; i < flashes; i += 1) {
+      const hot = i % 2 === 0;
+      cycle.to(faultWord, {
+        opacity: hot ? gsap.utils.random(.48, 1) : gsap.utils.random(.04, .18),
+        color: hot ? '#fff6ee' : 'transparent',
+        textShadow: hot ? '0 0 2px #fff, 0 0 9px #ff7a1a, 0 0 28px rgba(255,122,26,.76), 0 0 62px rgba(74,99,255,.38)' : 'none',
+        duration: hot ? gsap.utils.random(.025, .12) : gsap.utils.random(.018, .075),
+        ease: 'none',
+      }, `+=${gsap.utils.random(.018, .18)}`);
+    }
+    cycle.to(faultWord, { opacity: .08, color: 'transparent', textShadow: 'none', duration: gsap.utils.random(.025, .09), ease: 'none' });
+    faultFlicker = cycle;
+  };
+  beginFaultSignal = startFaultFlicker;
+
+  let faultColorScroll;
+  const connectFaultColorToScroll = () => {
+    if (faultColorScroll || !faultWord) return;
+    // the orange tube shifts to lime as the opening scene recedes
+    faultColorScroll = gsap.timeline({ scrollTrigger: { trigger: powerSection, start: 'top top', end: 'bottom top', scrub: .7 } })
+      .fromTo(faultWord, { '--fault-core': '#ff7a1a', '--fault-mid': '#d4481c', '--fault-far': 'rgba(255,122,26,.46)' },
+        { '--fault-core': '#c8f04a', '--fault-mid': '#6bb51a', '--fault-far': 'rgba(200,240,74,.4)', duration: 1, ease: 'none', immediateRender: true }, 0);
+  };
+
+  const energizeHero = () => {
+    if (powerSection.classList.contains('is-powered')) return;
+    faultSignalActive = false;
+    if (faultFlicker) faultFlicker.kill();
+    gsap.killTweensOf(faultWord);
+    gsap.set(['.site-head', '.circuit-meter'], { autoAlpha: 0 });
+    document.body.classList.remove('power-is-off');
+    powerSection.classList.add('is-powered');
+    powerSwitch.setAttribute('aria-pressed', 'true');
+    powerSwitch.setAttribute('aria-label', I18N.t('live'));
+    powerState.textContent = 'LIVE';
+    const portrait = powerSection.querySelector('.hero-portrait img');
+    return gsap.timeline({
+      onComplete: () => {
+        powerSection.classList.remove('is-awaiting-power');
+        scrollCallText.textContent = I18N.t('scrollLive');
+        connectFaultColorToScroll();
+        if (lenis) lenis.start();
+        ScrollTrigger.refresh();
+      },
+    })
+      .to('.power-grid', { opacity: .08, duration: .06, ease: 'none' })
+      .to('.power-grid', { opacity: .02, duration: .04, ease: 'none' })
+      .to('.power-grid', { opacity: .34, scale: 1, duration: .11, ease: 'none' })
+      .to('.power-grid', { opacity: .12, duration: .055, ease: 'none' })
+      .to('.power-grid', { opacity: .24, duration: 1.15, ease: EASE })
+      .to('.power-ambient', { opacity: .9, scale: 1, duration: 1.45, ease: EASE }, .28)
+      .fromTo(portrait, { filter: 'brightness(.1) saturate(0)' }, { filter: 'brightness(.55) saturate(.6)', duration: .07, ease: 'none' }, .2)
+      .to(portrait, { filter: 'brightness(.18) saturate(.2)', duration: .05, ease: 'none' }, .29)
+      .to(portrait, { filter: 'brightness(1) saturate(1.04)', duration: 1.2, ease: EASE }, .36)
+      .to(['.power-on .section-label', '.power-readouts', '.power-deck', '.status-num', '.status-card'], { opacity: 1, duration: .9, stagger: .08, ease: EASE }, .38)
+      .to('.power-line-a', { autoAlpha: 1, y: 0, duration: 1.05, ease: EASE }, .3)
+      .to('.power-line-b', { autoAlpha: 1, y: 0, duration: 1.05, ease: EASE }, .42)
+      .call(() => powerSection.classList.add('is-neon-live'), null, .52)
+      .to(faultWord, { opacity: 1, color: '#fffdf8', WebkitTextStroke: '1px rgba(255,255,255,.92)', textShadow: '0 0 2px #fff, 0 0 6px #fff, 0 0 14px var(--fault-core), 0 0 30px var(--fault-core), 0 0 66px var(--fault-mid), 0 0 118px var(--fault-far)', duration: 1.15, ease: EASE }, .58)
+      .to(['.site-head', '.circuit-meter'], { autoAlpha: 1, duration: 1.1, stagger: .08, ease: EASE }, .62)
+      .to('.power-prompt', { autoAlpha: 0, x: -8, duration: .5, ease: EASE }, .12);
+  };
+  powerSwitch.addEventListener('click', energizeHero);
+  window.FolioGoLive = energizeHero;
+  // never hold the visitor hostage: go live on its own after a beat, or at the first scroll/key/touch
+  scheduleAutoLaunch = () => {
+    gsap.delayedCall(2.8, energizeHero);
+    const go = () => energizeHero();
+    ['wheel', 'touchstart', 'keydown'].forEach((ev) => addEventListener(ev, go, { once: true, passive: true }));
+  };
+
+  gsap.timeline({ scrollTrigger: { trigger: '.power-on', start: 'top top', end: 'bottom top', scrub: true } })
+    .to('.power-grid', { opacity: .5, scale: 1.08, ease: 'none' }, 0)
+    .to('.hero-portrait', { yPercent: -8, autoAlpha: .35, ease: 'none' }, .2)
+    .to('.power-copy', { yPercent: -12, autoAlpha: .15, ease: 'none' }, .35);
+
+  if (!MOBILE) {
+    document.body.classList.add('has-motion-pins');
+    gsap.set('.about', { autoAlpha: 0 });
+  }
+
+  let portfolioTl, aboutTl, anatomyTl, blackoutTl, cleanTl;
+  const at = (tl, t) => { const st = tl.scrollTrigger; return st.start + (st.end - st.start) * (t / tl.duration()); };
+
+  // 02 portfolio: paper shutters open, the studio lights up, the word glows letter by letter
+  const heroSection = document.querySelector('.hero');
+  const blinds = gsap.utils.toArray('.scene-blinds i');
+  const heroSplit = new SplitText('.hero-word', { type: 'chars' });
+  const heroGlow = '0 0 4px #fff, 0 0 16px #ff7a1a, 0 0 50px #4a63ff';
+  if (MOBILE) {
+    gsap.set(heroSplit.chars, { opacity: 1, color: '#fff', WebkitTextStroke: '0px transparent', textShadow: heroGlow });
+  } else {
+    gsap.set(heroSplit.chars, { opacity: 1, color: '#f2f1ec', WebkitTextStroke: '0px transparent', textShadow: 'none' });
+    gsap.set('.hero-word', { autoAlpha: 0, filter: 'blur(14px)' });
+    gsap.timeline({ scrollTrigger: { trigger: heroSection, start: 'top bottom', end: 'top top', scrub: .7 } })
+      .to('.shutter-left .shutter-texture', { clipPath: 'inset(0 0 0 0%)', duration: 1, ease: 'sine.inOut' }, 0)
+      .to('.shutter-right .shutter-texture', { clipPath: 'inset(0 0% 0 0)', duration: 1, ease: 'sine.inOut' }, 0);
+    portfolioTl = gsap.timeline({
+      scrollTrigger: { trigger: heroSection, start: 'top top', end: () => `+=${Math.max(innerHeight * 5.8, 5000)}`, pin: true, pinSpacing: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true },
+    })
+      .to({}, { duration: .1 })
+      .to('.hero-door-word', { autoAlpha: 0, filter: 'blur(9px)', duration: .25, ease: 'none' }, .1)
+      .to('.shutter-left', { xPercent: -100, duration: .58, ease: 'none' }, .38)
+      .to('.shutter-right', { xPercent: 100, duration: .58, ease: 'none' }, .38)
+      .to('.room-poster-end', { autoAlpha: 1, duration: 1.4, ease: 'none' }, .96)
+      .to('.hero-word', { autoAlpha: 1, filter: 'blur(0px)', duration: .54, ease: 'none' }, 1.56)
+      .to(heroSplit.chars, { color: '#fff', WebkitTextStroke: '0px transparent', textShadow: heroGlow, stagger: .018, duration: .36, ease: 'none' }, 2.34)
+      .from('.hero-deck', { y: 24, autoAlpha: 0, duration: .3, ease: 'none' }, 2.48)
+      .to({}, { duration: .34 }, 2.82)
+      .to({}, { duration: .626 }, 3.16) // blinds close here (driven below)
+      .to({}, { duration: .12 }, 3.82);
+  }
+
+  // 03 about: blinds hold the title, then retract to reveal portrait and screen
+  const bioSplit = new SplitText('.about-copy .about-bio', { type: 'lines', linesClass: 'about-bio-line' });
+  const introLines = gsap.utils.toArray('.about-intro-line > span');
+  const introLabel = document.querySelector('.about-intro-copy .section-label');
+  const settledTitle = document.querySelector('.about-title');
+  const settledLabel = document.querySelector('.about-copy .section-label');
+  const performGlow = '0 0 2px rgba(255,240,228,.9), 0 0 8px rgba(255,122,26,.92), 0 0 24px rgba(255,122,26,.58), 0 0 52px rgba(212,72,28,.34)';
+  if (!MOBILE) {
+    gsap.set('.about-intro-overlay', { autoAlpha: 0 });
+    gsap.set(introLabel, { y: 14, autoAlpha: 0 });
+    gsap.set(introLines, { yPercent: 112, autoAlpha: 0 });
+    gsap.set(introLines[2], { textShadow: 'none' });
+    gsap.set([settledTitle, settledLabel], { autoAlpha: 0 });
+    gsap.set(bioSplit.lines, { yPercent: 105, autoAlpha: 0, filter: 'blur(4px)' });
+    gsap.set('.about-copy .about-meta', { y: 16, autoAlpha: 0 });
+    gsap.set('.portrait', { scale: .82, filter: 'blur(14px)', autoAlpha: 0 });
+    gsap.set('.screen-study', { xPercent: -38, y: -10, rotate: -9, filter: 'blur(9px)', autoAlpha: 0 });
+    aboutTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '.about', start: 'top top', end: () => `+=${Math.max(innerHeight * 4, 3500)}`, pin: true, pinSpacing: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
+        onEnter: () => gsap.set('.about', { autoAlpha: 1 }), onEnterBack: () => gsap.set('.about', { autoAlpha: 1 }), onLeaveBack: () => gsap.set('.about', { autoAlpha: 0 }),
+      },
+    })
+      .to({}, { duration: .02 })
+      .to('.about-intro-overlay', { autoAlpha: 1, duration: .03, ease: 'none' }, .02)
+      .to(introLabel, { y: 0, autoAlpha: 1, duration: .16, ease: EASE }, .04)
+      .to(introLines[0], { yPercent: 0, autoAlpha: 1, duration: .28, ease: EASE }, .18)
+      .to(introLines[1], { yPercent: 0, autoAlpha: 1, duration: .28, ease: EASE }, .5)
+      .to(introLines[2], { yPercent: 0, autoAlpha: 1, duration: .28, ease: EASE }, .82)
+      .set('.about-intro-line.accent', { overflow: 'visible' }, 1.04)
+      .to(introLines[2], { textShadow: performGlow, duration: .2, ease: EASE }, 1.04)
+      .to({}, { duration: .14 }, 1.22)
+      .to({}, { duration: .666 }, 1.38) // blinds open here (driven below)
+      .set([settledTitle, settledLabel], { autoAlpha: 1 }, 2.04)
+      .to('.about-intro-overlay', { autoAlpha: 0, duration: .1, ease: 'none' }, 2.04)
+      .to('.portrait', { scale: 1, filter: 'blur(0px)', autoAlpha: 1, duration: .36, ease: 'none' }, 2.1)
+      .to('.screen-study', { xPercent: 0, y: 0, rotate: -3, filter: 'blur(0px)', autoAlpha: 1, duration: .34, ease: 'none' }, 2.24)
+      .to(bioSplit.lines, { yPercent: 0, autoAlpha: 1, filter: 'blur(0px)', duration: .26, stagger: .065, ease: 'none' }, 2.18)
+      .to('.about-copy .about-meta', { y: 0, autoAlpha: 1, duration: .22, ease: 'none' }, 2.76)
+      .to({}, { duration: .22 }, 2.98);
+  }
+
+  // 04 process: four parts assemble along the wire, then the R becomes a door
+  const wire = document.querySelector('#assembly-current');
+  if (wire && !MOBILE) {
+    const length = wire.getTotalLength();
+    const titleLines = gsap.utils.toArray('.anatomy-title-line');
+    gsap.set(wire, { strokeDasharray: length, strokeDashoffset: length });
+    gsap.set(titleLines, { autoAlpha: 0, filter: 'blur(12px)' });
+    anatomyTl = gsap.timeline({ scrollTrigger: { trigger: '.anatomy', start: 'top top', end: () => `+=${Math.max(innerHeight * 4.8, 3800)}`, pin: true, pinSpacing: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true } })
+      .to(titleLines[0], { autoAlpha: 1, filter: 'blur(0px)', duration: .3, ease: EASE }, .04)
+      .to(titleLines[1], { autoAlpha: 1, filter: 'blur(0px)', duration: .3, ease: EASE }, .38)
+      .to(titleLines[2], { autoAlpha: 1, filter: 'blur(0px)', duration: .3, ease: EASE }, .72)
+      .to({}, { duration: .14 }, 1.02)
+      .from('.part-1', { x: -260, y: 120, autoAlpha: 0, duration: .42, ease: 'none' }, 1.16)
+      .from('.part-2', { x: -120, y: -180, autoAlpha: 0, duration: .42, ease: 'none' }, 1.3)
+      .from('.part-3', { x: 160, y: 180, autoAlpha: 0, duration: .42, ease: 'none' }, 1.44)
+      .from('.part-4', { x: 260, y: -100, autoAlpha: 0, duration: .42, ease: 'none' }, 1.58)
+      .to(wire, { strokeDashoffset: 0, duration: .72, ease: 'none' }, 1.34)
+      .to('.assembled-sign', { opacity: .94, color: 'rgba(250,252,240,.96)', WebkitTextStroke: '2px #b9c86a', textShadow: '0 0 3px rgba(255,255,255,.92), 0 0 15px rgba(200,240,74,.48), 0 0 46px rgba(74,99,255,.3)', duration: .44, ease: 'none' }, 1.92)
+      .to({}, { duration: .2 }, 2.36)
+      .to(['.anatomy-head', '.part', '.assembly-wire'], { autoAlpha: 0, filter: 'blur(6px)', duration: .24, ease: 'none' }, 2.56)
+      .to('.assembled-sign', { scale: 45, y: -46, transformOrigin: '42% 40%', duration: .86, ease: 'power2.in' }, 2.78)
+      .to('.a-portal', { autoAlpha: 1, duration: .36, ease: 'none' }, 2.94)
+      .to('.assembled-sign', { autoAlpha: 0, duration: .08, ease: 'none' }, 3.36);
+  }
+
+  // 05 services: horizontal index, the card under the needle lights up
+  if (!MOBILE) {
+    const track = document.querySelector('.index-track');
+    const cards = gsap.utils.toArray('.sign-card');
+    const maxX = () => Math.max(0, track.scrollWidth - innerWidth);
+    const focusCard = () => {
+      const center = innerWidth / 2;
+      let closest = cards[0]; let dist = Infinity;
+      cards.forEach((card) => { const r = card.getBoundingClientRect(); const d = Math.abs(r.left + r.width / 2 - center); if (d < dist) { dist = d; closest = card; } });
+      cards.forEach((card) => card.classList.toggle('is-active', card === closest));
+    };
+    gsap.timeline({ scrollTrigger: { trigger: '.night-index', start: 'top top', end: () => `+=${maxX() + innerHeight * 1.6}`, pin: true, scrub: 1, invalidateOnRefresh: true, onEnter: focusCard, onEnterBack: focusCard, onUpdate: focusCard } })
+      .to(track, { x: () => -maxX(), duration: 1, ease: 'none', onUpdate: focusCard })
+      .to({}, { duration: .16 });
+    focusCard();
+  }
+
+  // 06 work intro: the blank sheet, then a dark wipe opens the cases
+  if (!MOBILE) {
+    const intro = document.querySelector('.rescues-intro');
+    const label = intro.querySelector('.section-label');
+    const dark = intro.querySelector('.rescue-title-dark');
+    const bright = intro.querySelector('.rescue-title-bright > span');
+    gsap.set('.work-big', { autoAlpha: 0, y: 34, filter: 'blur(10px)' });
+    gsap.set('.work-big-sub', { autoAlpha: 0, y: 12 });
+    gsap.set('.rescue-swipe', { scaleX: 0, transformOrigin: 'left' });
+    gsap.set(label, { y: 16, autoAlpha: 0 });
+    gsap.set(dark, { autoAlpha: 0, filter: 'blur(14px)' });
+    gsap.set(bright, { yPercent: 112, autoAlpha: 0 });
+    gsap.timeline({ scrollTrigger: { trigger: '.work-intro', start: 'top top', end: () => `+=${Math.max(innerHeight * 3.4, 2600)}`, pin: true, pinSpacing: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true } })
+      .to('.work-status b', { scaleX: 1, duration: 1.2, ease: 'none' }, 0)
+      .to('.work-big', { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: .3, ease: 'none' }, .04)
+      .to('.work-big', { color: 'rgba(18,19,24,.95)', duration: .3, ease: 'none' }, .4)
+      .to('.work-big-sub', { autoAlpha: 1, y: 0, duration: .2, ease: 'none' }, .3)
+      .to({}, { duration: .3 }, .7)
+      .to('.rescue-swipe', { scaleX: 1, duration: .72, ease: 'none' }, 1.0)
+      .to(label, { y: 0, autoAlpha: 1, duration: .18, ease: 'none' }, 1.74)
+      .to(dark, { autoAlpha: 1, filter: 'blur(0px)', duration: .58, ease: 'none' }, 1.86)
+      .to(bright, { yPercent: 0, autoAlpha: 1, duration: .28, ease: 'none' }, 2.42)
+      .to(bright, { textShadow: '0 0 3px rgba(255,255,255,.75), 0 0 15px rgba(255,122,26,.55), 0 0 38px rgba(74,99,255,.24)', duration: .18, ease: 'none' }, 2.54)
+      .to({}, { duration: .3 }, 2.72);
+  }
+
+  // 06 projects: the greyscale layer wipes away as each case enters
+  gsap.utils.toArray('.rescue').forEach((section) => {
+    const layer = section.querySelector('.before-layer');
+    const fromRight = section.classList.contains('rescue-b');
+    if (layer && !MOBILE) gsap.fromTo(layer, { clipPath: 'inset(0 0 0 0)' }, { clipPath: fromRight ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)', ease: 'none', scrollTrigger: { trigger: section, start: 'top 70%', end: 'top top', scrub: true } });
+    gsap.from(section.querySelector('.rescue-copy'), { y: 80, autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: section, start: 'top 60%', end: 'top 15%', scrub: true } });
+  });
+
+  // 07 method
+  const patternRoom = document.querySelector('.pattern-room');
+  if (!MOBILE) {
+    const lines = gsap.utils.toArray('.pattern-title-line');
+    const pLabel = patternRoom.querySelector('.section-label');
+    const pBody = patternRoom.querySelector('.pattern-copy > p:last-child');
+    const pRead = patternRoom.querySelector('.pattern-readout');
+    gsap.set(pLabel, { y: 14, autoAlpha: 0 });
+    gsap.set(lines, { y: 48, autoAlpha: 0, filter: 'blur(12px)' });
+    gsap.set(pBody, { y: 22, autoAlpha: 0, filter: 'blur(6px)' });
+    gsap.set(pRead, { y: 12, autoAlpha: 0 });
+    gsap.timeline({ scrollTrigger: { trigger: patternRoom, start: 'top top', end: () => `+=${Math.max(innerHeight * 2.8, 2100)}`, pin: true, pinSpacing: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true } })
+      .to({}, { duration: .14 })
+      .fromTo('.pattern-photo img', { scale: 1.09, filter: 'brightness(.5) saturate(.5) contrast(1.05)' }, { scale: 1.025, filter: 'brightness(.72) saturate(.78) contrast(1.16)', duration: .88, ease: 'none' }, .08)
+      .to(pLabel, { y: 0, autoAlpha: 1, duration: .16, ease: 'none' }, .16)
+      .to(lines[0], { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: .24, ease: 'none' }, .3)
+      .to(lines[1], { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: .24, ease: 'none' }, .58)
+      .to(lines[2], { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: .24, ease: 'none' }, .86)
+      .to(pBody, { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: .22, ease: 'none' }, 1.1)
+      .to(pRead, { y: 0, autoAlpha: 1, duration: .18, ease: 'none' }, 1.22)
+      .to('.pattern-readout b', { color: '#c8f04a', textShadow: '0 0 12px #c8f04a', duration: .18, ease: 'none' }, 1.26)
+      .to({}, { duration: .34 }, 1.44);
+  }
+
+  // 08 attention: letters go dark from the end, the copy rises through the blackout
+  if (!MOBILE) {
+    const word = document.querySelector('.missing-word');
+    const mLine = document.querySelector('.missing-line');
+    const mFault = document.querySelector('.missing .fault');
+    const mLabel = document.querySelector('.missing > .section-label');
+    const letters = gsap.utils.toArray('.missing-word span');
+    const motion = { progress: 0 };
+    const setWordY = gsap.quickSetter(word, 'y', 'px');
+    const setLineY = gsap.quickSetter(mLine, 'y', 'px');
+    const setFaultY = gsap.quickSetter(mFault, 'y', 'px');
+    gsap.set([mLine, mFault], { opacity: 0, visibility: 'visible' });
+    const render = () => {
+      const p = motion.progress;
+      const copyY = innerHeight * (.76 - p * 1.1);
+      const push = Math.max(0, Math.min(1, (p - .48) / .52));
+      const op = Math.max(0, Math.min(1, (p - .22) / .16));
+      setLineY(copyY); setFaultY(copyY); setWordY(-innerHeight * .4 * push * push);
+      mLine.style.opacity = op; mFault.style.opacity = op;
+      mLine.style.filter = `blur(${(1 - op) * 8}px)`; mFault.style.filter = `blur(${(1 - op) * 8}px)`;
+    };
+    render();
+    const blackout = blackoutTl = gsap.timeline({ scrollTrigger: { trigger: '.missing', start: 'top top', end: () => `+=${Math.max(innerHeight * 2.7, 2000)}`, pin: true, pinSpacing: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true, onRefresh: render } });
+    blackout.to({}, { duration: .1 });
+    letters.slice().reverse().forEach((l, i) => blackout.to(l, { color: 'transparent', WebkitTextStroke: '1px rgba(231,232,227,.15)', textShadow: 'none', ease: 'none', duration: .09 }, .1 + i * .075));
+    blackout
+      .to(mLabel, { opacity: .06, ease: 'none', duration: .15 }, .62)
+      .to(motion, { progress: 1, duration: .98, ease: 'none', onUpdate: render }, .72)
+      .to('.fault i', { background: '#ff7a1a', boxShadow: '0 0 14px #ff7a1a', duration: .16, ease: 'none' }, .96)
+      .to({}, { duration: .01 }, 1.7);
+  }
+
+  // 09 clean code: the photo clears, checks pass, letters light one by one
+  if (!MOBILE) {
+    const cLetters = gsap.utils.toArray('.motel-copy h2 span');
+    const checks = gsap.utils.toArray('.diagnostic span');
+    const tl = cleanTl = gsap.timeline({ scrollTrigger: { trigger: '.motel', start: 'top top', end: () => `+=${Math.max(innerHeight * 3.1, 2300)}`, pin: true, pinSpacing: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true } })
+      .to('.motel-photo img', { filter: 'brightness(.57) saturate(.9) blur(0px)', scale: 1, ease: 'none', duration: .28 })
+      .to({}, { duration: .15 }, .22);
+    checks.forEach((el, i) => tl.call(() => checks.forEach((d, j) => d.classList.toggle('is-live', j <= i)), null, .16 + i * .12));
+    cLetters.forEach((l, i) => tl.to(l, { color: '#fff', WebkitTextStroke: '0px transparent', textShadow: '0 0 4px #fff, 0 0 14px #ff7a1a, 0 0 46px #4a63ff', ease: 'none', duration: .1 }, .45 + i * .045));
+  } else {
+    document.querySelectorAll('.diagnostic span').forEach((el) => el.classList.add('is-live'));
+    gsap.set('.motel-copy h2 span', { color: '#fff', WebkitTextStroke: '0px transparent', textShadow: '0 0 12px #ff7a1a' });
+  }
+
+  // 10 contact
+  gsap.fromTo('.cta-glow', { scale: .35, opacity: .1 }, { scale: 1.2, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.inquire', start: 'top bottom', end: 'center center', scrub: true } });
+  const inquiry = document.querySelector('.inquire');
+  ScrollTrigger.create({ trigger: inquiry, start: 'top 82%', end: 'bottom top', onToggle: ({ isActive }) => inquiry.classList.toggle('is-signal-live', isActive) });
+
+  // Shared overlays have ONE owner each, computed from the scroll position,
+  // so fast jumps (menu links, Home) can never leave them stuck half-way.
+  if (!MOBILE && portfolioTl && aboutTl) {
+    const ease = gsap.parseEase('expo.inOut');
+    const clamp = gsap.utils.clamp(0, 1);
+    const renderBlinds = (y) => {
+      const cs = at(portfolioTl, 3.16), ce = at(portfolioTl, 3.786);
+      const os = at(aboutTl, 1.38), oe = at(aboutTl, 2.046);
+      const c = clamp((y - cs) / (ce - cs)) * .626;
+      const o = clamp((y - os) / (oe - os)) * .666;
+      blinds.forEach((b, i) => {
+        const v = ease(clamp((c - i * .026) / .34)) - ease(clamp((o - i * .026) / .38));
+        b.style.transformOrigin = o > 0 ? 'bottom' : 'top';
+        b.style.transform = `scaleY(${Math.max(0, v)})`;
+      });
+    };
+    const renderAll = (self) => renderBlinds(self.scroll());
+    ScrollTrigger.create({ start: 0, end: 'max', onUpdate: renderAll, onRefresh: renderAll });
+  }
+  // menu destinations: land where each scene is already revealed
+  window.FolioNav = {
+    '#top': () => 0,
+    '#work': () => document.querySelector('#projects'),
+  };
+  if (aboutTl) window.FolioNav['#about'] = () => at(aboutTl, 2.75);
+  if (anatomyTl) window.FolioNav['#process'] = () => at(anatomyTl, 2.3);
+
+  let resumeY = null;
+  try { resumeY = sessionStorage.getItem('folio-resume'); sessionStorage.removeItem('folio-resume'); } catch (e) {}
+  if (resumeY !== null) {
+    lt.kill();
+    release();
+    const ign = energizeHero();
+    if (ign) ign.progress(1);
+    ScrollTrigger.refresh();
+    const y = Number(resumeY) || 0;
+    if (lenis) { lenis.resize(); lenis.scrollTo(y, { immediate: true, force: true }); } else scrollTo(0, y);
+    ScrollTrigger.update();
+    ScrollTrigger.getAll().forEach((st) => { const tw = st.getTween && st.getTween(); if (tw) tw.progress(1); });
+    requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('is-resuming')));
+  }
+
+  addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+});
+</script>
+</body>
+</html>
